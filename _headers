@@ -19,3 +19,6 @@
 
 /assets/*.js
   Cache-Control: public, max-age=31536000, immutable
+
+/_fila/*
+  X-Robots-Tag: noindex
