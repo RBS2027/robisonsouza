@@ -61,14 +61,14 @@ for slug,c in C.items():
     for sel in ('name="description"','property="og:description"','name="twitter:description"'): t=re.sub(r'(<meta %s content=")[^"]*(")'%sel,lambda m:m.group(1)+e(c['desc'])+m.group(2),t,count=1)
     for sel in ('property="og:title"','name="twitter:title"'): t=re.sub(r'(<meta %s content=")[^"]*(")'%sel,lambda m:m.group(1)+e(c['title'])+m.group(2),t,count=1)
     t=t.replace(DOM+'/assistente-tecnico-em-psicologia-forense-no-ceara/',url)
-    t=re.sub(r'https://robisonsouza\.com\.br/assets/capas/assistente-tecnico-em-psicologia-forense-no-ceara\.webp\?v=\d+',DOM+'/assets/og-padrao.jpg',t)
+    t=re.sub(r'https://robisonsouza\.com\.br/assets/capas/assistente-tecnico-em-psicologia-forense-no-ceara\.webp\?v=\d+',DOM+'/assets/og-padrao.jpg?v=10',t)
     lds=[{"@context":"https://schema.org","@type":"Article","headline":c['h1'],"description":c['desc'],"datePublished":HOJE,"dateModified":HOJE,"inLanguage":"pt-BR","mainEntityOfPage":url},
          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":DOM+"/"},{"@type":"ListItem","position":2,"name":"Blog","item":DOM+"/blog/"},{"@type":"ListItem","position":3,"name":c['h1'],"item":url}]},
          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in c['faq']]}]
     art=json.loads(re.search(r'<script type="application/ld\+json"[^>]*>(\{"@context": ?"https://schema.org", ?"@type": ?"Article".*?)</script>',M,re.S).group(1))
     for k in ('author','publisher','image'):
         if k in art and k!='image': lds[0][k]=art[k]
-    lds[0]['image']=DOM+'/assets/og-padrao.jpg'
+    lds[0]['image']=DOM+'/assets/og-padrao.jpg?v=10'
     it=iter(lds)
     t=re.sub(r'(<script type="application/ld\+json"[^>]*>)(\{"@context": ?"https://schema.org", ?"@type": ?"(?:Article|BreadcrumbList|FAQPage)".*?)(</script>)',lambda m:m.group(1)+json.dumps(next(it),ensure_ascii=False)+m.group(3),t,flags=re.S)
     i=t.find('<article class="prosa">'); j=t.find('<!-- rede-2027 -->'); k=t.find('<!-- /rede-2027 -->')

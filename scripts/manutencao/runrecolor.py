@@ -9,7 +9,7 @@ for pat in ['robisonsouza/assets/capas/*','perito/assets/capas/*','depoimentoesp
         if not f.lower().endswith(('.webp','.jpg','.jpeg')): continue
         if recolor.recolor(f): n+=1
         else: s+=1
-for f in ['robisonsouza/assets/og-padrao.jpg','perito/assets/og-padrao.jpg','depoimentoespecial/assets/img/og.jpg','estudopsicossocial/assets/img/og.jpg','assistente/assets/img/og.jpg']:
+for f in ['robisonsouza/assets/og-padrao.jpg?v=10','perito/assets/og-padrao.jpg?v=10','depoimentoespecial/assets/img/og.jpg','estudopsicossocial/assets/img/og.jpg','assistente/assets/img/og.jpg']:
     print(f,recolor.recolor(R+f,full=True))
 print('capas',n,'puladas',s)
 NAVY=np.array([24,34,47],np.float32)

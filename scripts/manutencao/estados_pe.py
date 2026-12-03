@@ -153,9 +153,9 @@ for n,uf in enumerate(ufs):
     for sel in ('name="description"','property="og:description"'): t=re.sub(r'(<meta %s content=")[^"]*(")'%sel,lambda m:m.group(1)+e(desc)+m.group(2),t,count=1)
     t=re.sub(r'(<meta property="og:title" content=")[^"]*(")',lambda m:m.group(1)+e(title)+m.group(2),t,count=1)
     t=t.replace(f'{DOM}/{MOD}/',url)
-    t=re.sub(re.escape(DOM)+r'/assets/capas/'+MOD+r'\.webp\?v=\d+',DOM+'/assets/og-padrao.jpg',t)
+    t=re.sub(re.escape(DOM)+r'/assets/capas/'+MOD+r'\.webp\?v=\d+',DOM+'/assets/og-padrao.jpg?v=10',t)
     art=json.loads(re.search(r'<script type="application/ld\+json"[^>]*>(\{"@context": ?"https://schema.org", ?"@type": ?"Article".*?)</script>',M,re.S).group(1))
-    a2={"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,"datePublished":HOJE,"dateModified":HOJE,"inLanguage":"pt-BR","mainEntityOfPage":url,"image":DOM+'/assets/og-padrao.jpg'}
+    a2={"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,"datePublished":HOJE,"dateModified":HOJE,"inLanguage":"pt-BR","mainEntityOfPage":url,"image":DOM+'/assets/og-padrao.jpg?v=10'}
     for k in ('author','publisher'):
         if k in art: a2[k]=art[k]
     lds=iter([a2,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":DOM+"/"},{"@type":"ListItem","position":2,"name":"Blog","item":DOM+"/blog/"},{"@type":"ListItem","position":3,"name":h1,"item":url}]},
