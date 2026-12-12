@@ -50,7 +50,7 @@ C={
  faq=[('Atende processos da comarca de Guarulhos?','Sim. O trabalho é 100% online, sobre os autos digitais, e alcança Guarulhos e qualquer outra comarca do país.'),
   ('É possível contestar um laudo psicológico de um processo de Guarulhos?','Sim. No prazo de 15 dias da intimação sobre o laudo, a parte apresenta o parecer do assistente técnico, que examina o método e as conclusões (CPC, art. 477, §1º).'),
   ('O assistente técnico participa do depoimento especial?','A lei prevê que o juiz consulte os assistentes técnicos sobre perguntas complementares, depois da livre narrativa (Lei nº 13.431/2017, art. 12, IV). A análise do vídeo pode ser feita depois do ato.'),
-  ('Como iniciar o atendimento?','Por mensagem no WhatsApp (12) 99740-2674, com o envio dos autos em PDF para a análise inicial.')]),
+  ('Como iniciar o atendimento?','Por mensagem no WhatsApp (11) 92088-2893 ou (12) 99740-2674, com o envio dos autos em PDF para a análise inicial.')]),
 }
 REL=[('/tribunal-de-justica-do-estado-de-sao-paulo/','Guia','Tribunal de Justiça do Estado de São Paulo'),('/depoimento-especial-em-sao-paulo/','Depoimento especial','Depoimento Especial em São Paulo'),('/estudo-psicosocial-em-sao-paulo/','Estudo psicossocial','Estudo Psicossocial em São Paulo')]
 OUT=[('https://depoimentoespecial.com.br/blog/assistente-tecnico-em-depoimento-especial-no-vale-do-paraiba/','Depoimento Especial','Assistente Técnico em Depoimento Especial no Vale do Paraíba'),('https://peritoempsicologiaforense.com.br/contestacao-de-laudo-psicologico/','Perito em Psicologia Forense · página do serviço','Contestação de laudo psicológico'),('https://assistente.tec.br/como-indicar-assistente-tecnico/','Assistente Técnico · guia para advogados','Como indicar assistente técnico')]

@@ -24,7 +24,7 @@ def cid(k,nome,prep,tj,tjn,est_slug,de,ep,pe,h2,txt,faq1,n):
      secoes=[(k+'-e-o-depoimento-especial',h2,txt),('o-que-o-assistente-tecnico-faz' if n%2==0 else 'quando-procurar',f'O que o assistente técnico faz em um processo {em}' if n%2==0 else 'Quando procurar o assistente técnico',FAZ[n%2]),('como-funciona-a-distancia','Como funciona, na prática',ON)],
      faq=[faq1,(f'Atende processos {em} e das cidades vizinhas?',f'Sim. O trabalho é feito 100% online, a partir dos autos digitais, para processos {em} e de qualquer outra comarca do país.'),
       ('Qual o prazo para indicar assistente técnico?','Quinze dias contados da intimação do despacho que nomeia o perito, junto com os quesitos (CPC, art. 465, §1º). Depois do laudo, ainda cabe parecer em 15 dias (art. 477, §1º).'),
-      ('Como iniciar o atendimento?','Por mensagem no WhatsApp (12) 99740-2674, com o envio dos autos em PDF para a análise inicial.')],
+      ('Como iniciar o atendimento?','Por mensagem no WhatsApp (11) 92088-2893 ou (12) 99740-2674, com o envio dos autos em PDF para a análise inicial.')],
      REL=[(f'/{est_slug}/','Estado','Assistente técnico em psicologia forense: página do estado'),('/depoimento-especial/','Depoimento especial','Depoimento especial: como funciona'),('/kit-de-quesitos/','Material','Kit de quesitos')],
      OUT=[x for x in [(de,'Depoimento Especial','Depoimento especial: página do estado'),(ep,'Estudo Psicossocial','Estudo psicossocial: página do estado'),(pe,'Perito em Psicologia Forense','Cadastro de peritos do tribunal')] if x[0]])
 C={

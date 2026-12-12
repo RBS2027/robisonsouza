@@ -43,7 +43,7 @@ for r,dom in R.items():
         for p in PROIB:
             if re.search(p,txt,re.I): C['termo: '+p]+=1;ex['termo: '+p].append(u)
         for w in re.findall(r'wa\.me/(\d+)',s):
-            if w!='5512997402674': C['whatsapp diferente']+=1;ex['whatsapp diferente'].append(u+' '+w)
+            if w!='5511920882893': C['whatsapp diferente']+=1;ex['whatsapp diferente'].append(u+' '+w)
     for u in smu:
         if u not in pages and u not in allfiles: C['sitemap aponta p/ inexistente']+=1;ex['sitemap aponta p/ inexistente'].append(u)
         elif u in pages and re.search(r'<meta[^>]+robots[^>]+noindex',pages[u]): C['sitemap com noindex']+=1;ex['sitemap com noindex'].append(u)
