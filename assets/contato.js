@@ -4,7 +4,7 @@
   var NUM = '5511920882893';
   var HOST = location.hostname.replace(/^www\./, '');
   var REVIEW = 'https://g.page/r/CfG25XGuUYSnEBM/review';
-  var REVIEWS = []; /* depoimentos reais do Google: [{n:'Nome', t:'texto', e:'escritório (opcional)'}] */
+  var REVIEWS = [{"n": "Jonathan Pires", "t": "Excelente profissional, suas inquestionáveis habilidades demonstram competência, responsabilidade e um alto nível de excelência."}, {"n": "Carlos Michel Borem de Souza", "t": "Excelente profissional, trabalho feito com muita ética e transparência, recomendo."}, {"n": "Alexandre Basto", "t": "Ótimo profissional! Muito técnico e também humano. Altamente capacitado e tem feito um excelente trabalho comigo e minha família. Recomendo seu trabalho."}, {"n": "Ricardo Andreas di Rocco", "t": "Profissional extremamente competente, faz muito mais do que o que cobra pra fazer. Realmente excelente, recomendo a todos."}, {"n": "Vanderson Borges", "t": "Excelente profissional! Superou todas as expectativas, com certeza vou procurar os serviços novamente."}, {"n": "Robson Leandro", "t": "Simplesmente o melhor! Excelente profissional comprometido com a verdade."}]; /* depoimentos reais do Google: [{n:'Nome', t:'texto', e:'escritório (opcional)'}] */
 
   var css = '.rsq-ov{position:fixed;inset:0;background:rgba(10,25,50,.72);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}' +
     '.rsq-ov.on{display:flex}.rsq-bx{background:#fff;color:#1b2430;max-width:460px;width:100%;border-radius:10px;padding:24px 22px;font:16px/1.45 Georgia,serif;box-shadow:0 12px 40px rgba(0,0,0,.35);max-height:92vh;overflow:auto;border-top:4px solid #b8963e}' +
