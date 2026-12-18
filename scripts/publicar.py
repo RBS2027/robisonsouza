@@ -22,6 +22,7 @@ meta = json.load(open(os.path.join(pasta, 'meta.json'), encoding='utf-8'))
 slug, h1, desc = meta['slug'], meta['h1'], meta['desc']
 t = open(os.path.join(pasta, 'index.html'), encoding='utf-8').read()
 t = t.replace('{{DATA}}', HOJE.strftime('%d/%m/%Y')).replace('{{DATA_ISO}}', HOJE.isoformat())
+if '<!-- siga-ig -->' not in t and '<!-- rede-2027 -->' in t: t = t.replace('<!-- rede-2027 -->', '<p class="siga-ig"><!-- siga-ig -->Este tema também está em vídeo no Instagram <a href="https://www.instagram.com/robison.psicologo/" rel="noopener">@robison.psicologo</a>, com uma explicação nova por dia.</p>\n\n' + '<!-- rede-2027 -->', 1)
 os.makedirs(slug, exist_ok=True)
 open(os.path.join(slug, 'index.html'), 'w', encoding='utf-8').write(t)
 shutil.rmtree(pasta)
