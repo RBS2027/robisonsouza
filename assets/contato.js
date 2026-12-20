@@ -26,7 +26,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function wa(text) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(text); }
-  function isWa(a) { return a && a.href && /wa\.me\/55(11920882893|12997402674)/.test(a.href); }
+  function isWa(a) { return a && a.href && /wa\.me\/5511920882893/.test(a.href); }
 
   /* ---------- qualificador ---------- */
   var ov = document.createElement('div'); ov.className = 'rsq-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
