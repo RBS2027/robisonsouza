@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Publica 1 artigo/dia da _fila para a raiz do site (robisonsouza)."""
+import atexit as _ae27, subprocess as _sp27, sys as _sy27
+_ae27.register(lambda: _sp27.run([_sy27.executable, 'scripts/redes27.py'], check=False))  # amarração com as redes (21/12/2026)
 import os, json, re, shutil, datetime, html, sys
 # liga entre si os artigos da série já publicados (nunca cria link quebrado)
 import subprocess as _sp, sys as _sy
