@@ -47,7 +47,9 @@ if url not in sm:
 # feed
 feed = open('blog/feed.xml', encoding='utf-8').read()
 import email.utils
-item_xml = f'<item><title>{html.escape(h1)}</title><link>{url}</link><guid>{url}</guid><pubDate>{email.utils.format_datetime(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))))}</pubDate><description>{html.escape(desc)}</description></item>'
+_capa = os.path.join('assets','capas', slug + '.webp')
+_enc = f'<enclosure url="https://robisonsouza.com.br/assets/capas/{slug}.webp" type="image/webp" length="{os.path.getsize(_capa)}"/>' if os.path.exists(_capa) else ''
+item_xml = f'<item><title>{html.escape(h1)}</title><link>{url}</link><guid>{url}</guid><pubDate>{email.utils.format_datetime(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))))}</pubDate><description>{html.escape(desc)}</description>{_enc}</item>'
 feed = feed.replace('</description>', '</description>' + item_xml, 1)
 open('blog/feed.xml', 'w', encoding='utf-8').write(feed)
 print('publicado:', slug, '| restam na fila:', len(fila) - 1)
