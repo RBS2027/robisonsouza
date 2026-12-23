@@ -365,6 +365,7 @@ def check_wrong_domain_in_scripts():
     if not DOMAIN:
         return problems
     for f in glob.glob(os.path.join(REPO, "scripts", "*.py")):
+        if os.path.basename(f) == "redes27.py": continue  # lista oficial de perfis em outros domínios
         with open(f, encoding="utf-8") as fh:
             c = fh.read()
         for m in set(re.findall(r'https?://([a-zA-Z0-9.-]+\.com\.br)', c)):
