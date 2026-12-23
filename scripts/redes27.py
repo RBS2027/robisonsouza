@@ -90,7 +90,7 @@ def bloco(h):
     return ('<!-- redes-2027 --><h2 class="rede27-h" id="redes-e-videos">Este tema nas redes e em vídeo</h2>' + player(*video_de(h)) + '<div class="rede27-g">'
         + c(url, 'YouTube · vídeos', f'Vídeos sobre {r} no canal')
         + c('https://www.instagram.com/robison.psicologo/', 'Instagram · @robison.psicologo', 'Uma explicação nova por dia, em vídeo')
-        + c('https://www.linkedin.com/in/robisonperitoforense/', 'LinkedIn · newsletter', 'Psicologia Jurídica e Forense: análises semanais para advogados')
+        + c('https://www.linkedin.com/in/robisonperitoforense/', 'LinkedIn · newsletter', 'Psicologia Jurídica e Forense: três análises por semana para advogados')
         + c('https://medium.com/@robisonsouzaperito', 'Medium · artigos', 'Artigos técnicos completos, um por dia')
         + c('https://robisonsouza.substack.com', 'Substack · receba por e-mail', 'Inscreva-se e receba os artigos no seu e-mail')
         + c('https://psicologiajuridicaeforensenapratica.quora.com', 'Quora · perguntas e respostas', 'Tire dúvidas no espaço Psicologia Jurídica e Forense na Prática')
