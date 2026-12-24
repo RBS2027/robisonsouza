@@ -114,6 +114,9 @@ PERFIS = ('<div class="rd27-perfis"><b>Siga nas redes</b>'
  '<a href="https://www.kwai.com/@robisonsouza.perito" rel="noopener">Kwai</a>'
  '<a href="https://pt.slideshare.net/rbsperitoempsicologi" rel="noopener">SlideShare</a>'
  '<a href="https://orcid.org/0009-0004-3806-666X" rel="noopener">ORCID</a>'
+ '<a href="https://x.com/robisonpsicolog" rel="noopener">X</a>'
+ '<a href="https://bsky.app/profile/robisonpsicologo.bsky.social" rel="noopener">Bluesky</a>'
+ '<a href="https://robisonsouzaperito.wordpress.com" rel="noopener">WordPress</a>'
  '<a href="https://linktr.ee/robisonsouza.perito" rel="noopener">Linktree</a>'
  '<a href="/videos/">V&iacute;deos</a>'
  '<a href="https://www.google.com/maps/place/?q=place_id:ChIJqWcXDiu1zZQR8bblca5RhKc" rel="noopener">Avalia&ccedil;&otilde;es no Google</a></div>')
@@ -129,7 +132,7 @@ SAME = ["https://www.instagram.com/robison.psicologo/", "https://www.instagram.c
  "https://www.kwai.com/@robisonsouza.perito", "https://pt.slideshare.net/rbsperitoempsicologi",
  "https://linktr.ee/robisonsouza.perito", "https://www.doctoralia.com.br/perfil/robison-de-souza-alves-pereira",
  "https://independent.academia.edu/RobisondeSouzaAlvesPereira", "https://bsky.app/profile/robisonpsicologo.bsky.social",
- "https://x.com/robisonpsicolog"]
+ "https://x.com/robisonpsicolog", "https://robisonsouzaperito.wordpress.com"]
 
 def aplicar(h):
     if '<section class="rede27"' in h:
