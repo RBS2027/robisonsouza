@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Vídeos novos (dez/2026) nos cinco sites: seção na página /videos/ e histórias (Web Stories). Idempotente.
+Uso, na pasta dos cinco repositórios: python3 robisonsouza/scripts/manutencao/videos2027.py [historias]
+Vídeos leves: robisonsouza/assets/videos/2027/. Falas e tempos: videos2027_falas.json."""
+import os,re,json,html,sys,subprocess
+AQ=os.path.dirname(os.path.abspath(__file__)); H='https://robisonsouza.com.br/assets/videos/2027/'
+DOM={'robisonsouza':'robisonsouza.com.br','perito':'peritoempsicologiaforense.com.br','depoimentoespecial':'depoimentoespecial.com.br','estudopsicossocial':'estudopsicossocial.com.br','assistente':'assistente.tec.br'}
+GA={'robisonsouza':'G-CFNRCMDJCD','perito':'G-3ZHD80EL5J','depoimentoespecial':'G-9JZ4XB8LZB','estudopsicossocial':'G-2VRJKEKT81','assistente':'G-GPTPJZS0WP'}
+F=json.load(open(AQ+'/videos2027_falas.json'))
+# nome: (título, base legal, descrição)
+V={
+'depoimento-especial-assistente-tecnico':('Depoimento especial: o que faz o assistente técnico?','Lei 13.431/2017, arts. 8º e 12','O trabalho do psicólogo assistente técnico antes, durante e depois do depoimento especial.'),
+'estudo-psicossocial-assistente-tecnico':('Estudo psicossocial: o que faz o assistente técnico?','CPC, art. 465, § 1º, II','Quesitos, reunião técnica com a perita, orientação à família e conferência do laudo.'),
+'revisao-criminal-assistente-tecnico':('Revisão criminal: o que faz o assistente técnico?','CPP, arts. 621 e 622','Como o psicólogo assistente técnico examina o relato, as versões e o laudo na revisão criminal.'),
+'laudo-na-alienacao-parental':('Alienação parental: o que a lei exige do laudo?','Lei 12.318/2010, art. 5º','Avaliação ampla, profissional com aptidão comprovada e prazo de 90 dias.'),
+'o-caminho-do-relato-2':('Por onde o relato passou antes do juiz?','Lei 13.431/2017, arts. 11 e 12','Quem perguntou, quando e de que forma: o caminho do relato até o depoimento especial.'),
+'laudo-o-que-o-cpc-exige':('O laudo psicológico cumpre o CPC?','CPC, arts. 473 e 480','As quatro exigências do CPC para o laudo e o que fazer quando falta alguma.'),
+'quem-paga-o-assistente-2':('Quem paga o assistente técnico?','CPC, art. 95','Cada parte paga o assistente técnico que indicou. Veja como fica o perito do juízo.'),
+'como-a-crianca-e-ouvida':('Como a criança é ouvida no depoimento especial?','Lei 13.431/2017, art. 12','A livre narrativa, a transmissão em tempo real e as perguntas complementares.'),
+'ate-onde-o-perito-vai':('Até onde o perito pode ir no laudo?','CPC, arts. 473 e 479','Os limites da perícia psicológica e a conferência feita pelo assistente técnico.'),
+'o-seu-quesito-ajuda':('Seu quesito ajuda ou atrapalha?','CPC, arts. 465, § 1º, e 469','A diferença entre o quesito que fecha a resposta e o que pede o método.'),
+'acusado-pode-ter-assistente':('O acusado pode ter assistente técnico?','CPP, art. 159, §§ 3º a 6º','Quando a defesa pode indicar assistente técnico no processo criminal e o que ele examina.'),
+'parecer-as-cinco-partes':('O parecer psicológico está completo?','Resolução CFP 06/2019, art. 14','As cinco partes do parecer psicológico e a diferença entre parecer e laudo.'),
+'o-que-protege-a-crianca':('O que protege a criança no depoimento especial?','Lei 13.431/2017, arts. 9º, 10 e 12','As garantias da lei e a conferência de cada uma no vídeo do depoimento especial.')}
+LISTA={'robisonsouza':list(V),
+'perito':['ate-onde-o-perito-vai','laudo-o-que-o-cpc-exige','laudo-na-alienacao-parental','o-seu-quesito-ajuda','parecer-as-cinco-partes','quem-paga-o-assistente-2'],
+'depoimentoespecial':['depoimento-especial-assistente-tecnico','como-a-crianca-e-ouvida','o-caminho-do-relato-2','o-que-protege-a-crianca','acusado-pode-ter-assistente','revisao-criminal-assistente-tecnico'],
+'estudopsicossocial':['estudo-psicossocial-assistente-tecnico','o-seu-quesito-ajuda','laudo-na-alienacao-parental','laudo-o-que-o-cpc-exige','ate-onde-o-perito-vai'],
+'assistente':['quem-paga-o-assistente-2','parecer-as-cinco-partes','o-seu-quesito-ajuda','laudo-o-que-o-cpc-exige','acusado-pode-ter-assistente','depoimento-especial-assistente-tecnico','estudo-psicossocial-assistente-tecnico','revisao-criminal-assistente-tecnico']}
+# histórias: cada tema num site só, com o artigo de destino
+HIST={'robisonsouza':{'revisao-criminal-assistente-tecnico':'/parecer-psicologico-para-revisao-criminal/','laudo-na-alienacao-parental':'/assistente-tecnico-em-alienacao-parental-e-violencias/','acusado-pode-ter-assistente':'/assistente-tecnico-criminal/'},
+'perito':{'ate-onde-o-perito-vai':'/o-dever-de-fundamentacao-cientifica-do-laudo-pericial/','laudo-o-que-o-cpc-exige':'/erros-metodologicos-que-invalidam-o-laudo-psicologico/'},
+'depoimentoespecial':{'depoimento-especial-assistente-tecnico':'/assistente-tecnico/','como-a-crianca-e-ouvida':'/o-que-e-depoimento-especial/','o-caminho-do-relato-2':'/analise-de-entrevista-forense/','o-que-protege-a-crianca':'/o-que-e-depoimento-especial/'},
+'estudopsicossocial':{'estudo-psicossocial-assistente-tecnico':'/assistente-tecnico-estudo-psicossocial/','o-seu-quesito-ajuda':'/quais-perguntas-sao-feitas-no-estudo-psicossocial/'},
+'assistente':{'quem-paga-o-assistente-2':'/honorarios/','parecer-as-cinco-partes':'/parecer-do-assistente-tecnico/'}}
+e=html.escape; slug=lambda n:re.sub('-2$','',n)
+def iso(n): return 'PT%dS'%round(F[n]['dur'])
+def ld(n): t,b,d=V[n]; return {'@context':'https://schema.org','@type':'VideoObject','name':t,'description':d,'thumbnailUrl':H+n+'-capa.webp','uploadDate':'2026-12-27T14:00:00-03:00','contentUrl':H+n+'.mp4','inLanguage':'pt-BR','duration':iso(n),'transcript':' '.join(x[1] for x in F[n]['falas'])}
+def secao(r):
+    c=''.join(f'<figure style="margin:0"><video controls preload="none" playsinline width="720" height="1280" poster="{H}{n}-capa.webp" aria-label="{e(V[n][0])}" style="display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0c192d"><source src="{H}{n}.mp4" type="video/mp4"></video><figcaption style="font-size:.9rem;margin-top:.5rem;line-height:1.35"><strong>{e(V[n][0])}</strong><br><span style="opacity:.8">{e(V[n][1])}</span></figcaption></figure>' for n in LISTA[r])
+    hs=''.join(f'<li><a href="/web-stories/{slug(n)}/">{e(V[n][0])}</a></li>' for n in HIST[r])
+    return ('<!-- videos-2027 --><section aria-label="Vídeos novos"><h2 id="videos-novos">Vídeos novos</h2>'
+     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:1.3rem;margin:0 0 1.2rem">'+c+'</div>'
+     '<p style="font-size:.85rem;opacity:.8">Vídeos com narração de IA.</p>'
+     f'<h3 id="historias">Em formato de história</h3><ul>{hs}</ul>'
+     '<h2 id="todos-os-videos">Mais vídeos</h2></section>'
+     +''.join(f'<script type="application/ld+json">{json.dumps(ld(n),ensure_ascii=False)}</script>' for n in LISTA[r])+'<!-- /videos-2027 -->')
+BP='<style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>'
+def historia(r,n,dest):
+    s=slug(n); d=f'{r}/web-stories/{s}'; os.makedirs(d,exist_ok=True); t,b,ds=V[n]; dom=DOM[r]; u=f'https://{dom}/web-stories/{s}/'
+    ap='/assets/apple-touch-icon.png' if r in('robisonsouza','perito') else '/assets/img/apple-touch-icon.png'
+    ic='/favicon.ico' if r in('robisonsouza','perito') else '/assets/img/favicon.png'
+    src='robisonsouza/assets/social/videos-2027/'+n; f=F[n]['falas']; c=[0]+[x[0]-.35 for x in f[1:]]+[F[n]['dur']]
+    if not os.path.exists(d+'/capa.jpg'): subprocess.check_call(['ffmpeg','-y','-loglevel','error','-i',src+'.jpg','-vf','scale=720:-2,crop=720:960:0:100','-q:v','4',d+'/capa.jpg'])
+    pg=''
+    for i,x in enumerate(f):
+        k=f'{i+1:02d}'; mp=f'{d}/{k}.mp4'
+        if not os.path.exists(mp):
+            subprocess.check_call(['ffmpeg','-y','-loglevel','error','-ss',f'{c[i]:.3f}','-i',src+'.mp4','-t',f'{c[i+1]-c[i]:.3f}','-vf','scale=720:-2','-af','afade=t=in:d=0.04','-c:v','libx264','-preset','medium','-crf','25','-maxrate','1500k','-bufsize','3M','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart',mp])
+            subprocess.check_call(['ffmpeg','-y','-loglevel','error','-ss',f'{min(1.2,(c[i+1]-c[i])/2) if i else .1:.2f}','-i',mp,'-frames:v','1','-q:v','6',f'{d}/{k}.jpg'])
+        fim=(f'<amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#C9A227" cta-accent-element="background"><a href="https://{dom}{dest}" title="Ler o artigo">Ler o artigo</a></amp-story-page-outlink>' if i==len(f)-1 else '')
+        pg+=(f'<amp-story-page id="p{k}" auto-advance-after="v{k}"><amp-story-grid-layer template="fill"><amp-video id="v{k}" autoplay width="720" height="1280" layout="responsive" poster="{u}{k}.jpg" title="{e(x[1])}" alt="{e(x[1])}" cache="google"><source src="{u}{k}.mp4" type="video/mp4"></amp-video></amp-story-grid-layer>'+(f'<amp-story-grid-layer template="vertical"><h1 class="t">{e(t)}</h1></amp-story-grid-layer>' if i==0 else '')+fim+'</amp-story-page>')
+    J=[{'@context':'https://schema.org','@type':'Article','headline':t,'description':ds,'image':[u+'capa.jpg'],'datePublished':'2026-12-27T14:00:00-03:00','dateModified':'2026-12-27T14:00:00-03:00','mainEntityOfPage':u,'inLanguage':'pt-BR','author':{'@type':'Person','name':'Robison de Souza Alves Pereira','url':'https://robisonsouza.com.br/'},'publisher':{'@type':'Organization','name':'Instituto Robison Souza','logo':{'@type':'ImageObject','url':f'https://{dom}{ap}'}}}]
+    h=(f'<!doctype html><html amp lang="pt-BR"><head><meta charset="utf-8"><script async src="https://cdn.ampproject.org/v0.js"></script><script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script><script async custom-element="amp-video" src="https://cdn.ampproject.org/v0/amp-video-0.1.js"></script><script async custom-element="amp-story-auto-analytics" src="https://cdn.ampproject.org/v0/amp-story-auto-analytics-0.1.js"></script>'
+     f'<title>{e(t)} | História</title><meta name="viewport" content="width=device-width"><link rel="canonical" href="{u}"><meta name="description" content="{e(ds)}"><meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1"><link rel="icon" href="{ic}"><link rel="apple-touch-icon" href="{ap}">'
+     f'<meta property="og:type" content="article"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(ds)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{u}capa.jpg"><meta name="twitter:card" content="summary_large_image">'
+     f'<script type="application/ld+json">{json.dumps(J[0],ensure_ascii=False)}</script>{BP}<style amp-custom>amp-story{{font-family:Arial,sans-serif}}.t{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style></head>'
+     f'<body><amp-story standalone title="{e(t)}" publisher="Instituto Robison Souza" publisher-logo-src="https://{dom}{ap}" poster-portrait-src="{u}capa.jpg">{pg}<amp-story-auto-analytics gtag-id="{GA[r]}" layout="nodisplay"></amp-story-auto-analytics></amp-story></body></html>')
+    open(d+'/index.html','w',encoding='utf-8').write(h); return u
+if __name__=='__main__':
+    for r in DOM:
+        us=[historia(r,n,x) for n,x in HIST[r].items()]
+        for x in HIST[r].values(): assert os.path.exists(r+x+'index.html'),r+x
+        p=r+'/videos/index.html'; s=open(p,encoding='utf-8').read(); s=re.sub(r'<!-- videos-2027 -->.*?<!-- /videos-2027 -->\n?','',s,flags=re.S)
+        i=s.index('</p>',s.index('<h1'))+4; s=s[:i]+secao(r)+s[i:]; open(p,'w',encoding='utf-8').write(s)
+        sm=r+'/sitemap.xml'; m=open(sm,encoding='utf-8').read()
+        for u in us:
+            if u not in m: m=m.replace('</urlset>',f'<url><loc>{u}</loc><lastmod>2026-12-27</lastmod></url></urlset>')
+        m=re.sub(r'(<loc>https://[^<]+/videos/</loc><lastmod>)[^<]+',r'\g<1>2026-12-27',m); open(sm,'w',encoding='utf-8').write(m)
+        print(r,len(LISTA[r]),'vídeos',len(us),'histórias')
