@@ -40,10 +40,10 @@ def secao(r):
     c=''.join(f'<figure style="margin:0"><video controls preload="none" playsinline width="720" height="1280" poster="{H}{n}-capa.webp" aria-label="{e(V[n][0])}" style="display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0c192d"><source src="{H}{n}.mp4" type="video/mp4"></video><figcaption style="font-size:.9rem;margin-top:.5rem;line-height:1.35"><strong>{e(V[n][0])}</strong><br><span style="opacity:.8">{e(V[n][1])}</span></figcaption></figure>' for n in LISTA[r])
     hs=''.join(f'<li><a href="/web-stories/{slug(n)}/">{e(V[n][0])}</a></li>' for n in HIST[r])
     return ('<!-- videos-2027 --><section aria-label="Vídeos novos"><h2 id="videos-novos">Vídeos novos</h2>'
-     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:1.3rem;margin:0 0 1.2rem">'+c+'</div>'
+     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,17vw,190px),1fr));gap:1.3rem;margin:0 0 1.2rem">'+c+'</div>'
      '<p style="font-size:.85rem;opacity:.8">Vídeos com narração de IA.</p>'
      f'<h3 id="historias">Em formato de história</h3><ul>{hs}</ul>'
-     '<h2 id="todos-os-videos">Mais vídeos</h2></section>'
+     '<h2 id="mais-videos">Mais vídeos</h2></section>'
      +''.join(f'<script type="application/ld+json">{json.dumps(ld(n),ensure_ascii=False)}</script>' for n in LISTA[r])+'<!-- /videos-2027 -->')
 BP='<style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>'
 def historia(r,n,dest):

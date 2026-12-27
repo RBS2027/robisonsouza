@@ -1,26 +1,37 @@
 #!/usr/bin/env python3
-"""Põe nas páginas os vídeos do próprio site feitos para advogados (24/12/2026). Idempotente.
+"""Põe nas páginas os vídeos do próprio site feitos para advogados (24/12/2026; formato novo em 27/12/2026). Idempotente.
 Uso, na pasta dos cinco repositórios: python3 robisonsouza/scripts/manutencao/videos_site.py
-Os arquivos ficam em <site>/assets/videos/<nome>.mp4 e <nome>-capa.webp."""
-import os,re,glob,json,html,unicodedata
+Os arquivos ficam em robisonsouza/assets/videos/2027/ (ver videos2027.py)."""
+import os,re,glob,json,html,unicodedata,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 N=lambda s:unicodedata.normalize('NFD',html.unescape(re.sub('<[^>]+>','',s)).lower()).encode('ascii','ignore').decode()
 DOM={'robisonsouza':'robisonsouza.com.br','perito':'peritoempsicologiaforense.com.br','depoimentoespecial':'depoimentoespecial.com.br','estudopsicossocial':'estudopsicossocial.com.br','assistente':'assistente.tec.br'}
-V={
-'quem-paga-o-assistente-tecnico':('Quem paga o assistente técnico?','A regra do art. 95 do CPC: cada parte paga o assistente que indicou.',r'quem paga|honorari|gratuidade|custa um|quanto custa'),
-'quesito-que-ajuda-o-processo':('Seu quesito ajuda ou atrapalha?','Dois exemplos de quesito e o prazo de 15 dias do art. 465, § 1º, do CPC.',r'quesito'),
-'perguntas-no-depoimento-especial':('A pergunta sugeriu a resposta?','O que observar nas perguntas feitas à criança no vídeo do depoimento especial.',r'(depoimento especial|entrevist|protocolo|relato).*(pergunt|relato|suges|sinais|memori|conta|falar|ouvid|vicio|analise|credib)|perguntas? fechada|repeticao de pergunta|falsas memorias'),
-'parecer-psicologico-cinco-partes':('O parecer psicológico está completo?','As cinco partes que a Resolução CFP 06/2019 pede no parecer.',r'parecer'),
-'laudo-quatro-exigencias-do-cpc':('O laudo cumpre o CPC?','Quatro exigências do art. 473 do CPC para conferir no laudo.',r'\blaudo'),
-'assistente-tecnico-em-todo-o-brasil':('Seu processo é em outro estado?','Como o assistente técnico trabalha com processos de todo o território nacional.',r'assistente tecnico')}
-FIXAS={'robisonsouza':{'modelo-de-parecer-psicologico':'parecer-psicologico-cinco-partes','exemplo-de-parecer-psicologico':'parecer-psicologico-cinco-partes','quem-paga-honorarios-periciais-cpc':'quem-paga-o-assistente-tecnico','honorarios-do-assistente-tecnico-como-sao-fixados-e-cobrados':'quem-paga-o-assistente-tecnico','laudo-psicologico-para-processo-judicial':'laudo-quatro-exigencias-do-cpc','para-advogados':'assistente-tecnico-em-todo-o-brasil','preciso-de-assistente-tecnico-urgente':'assistente-tecnico-em-todo-o-brasil','preciso-de-assistente-tecnico':'assistente-tecnico-em-todo-o-brasil'}}
+from videos2027 import V as V27,H as H27,F as F27,ld as ld27
+# ordem importa: o primeiro que casar com o título fica (27/12/2026: só vídeos do formato novo)
+R=[('revisao-criminal-assistente-tecnico',r'revisao criminal|condenad|trans[iu]t'),
+('laudo-na-alienacao-parental',r'alienacao parental|alienad'),
+('quem-paga-o-assistente-2',r'quem paga|honorari|gratuidade|custa um|quanto custa'),
+('o-seu-quesito-ajuda',r'quesito'),
+('parecer-as-cinco-partes',r'parecer'),
+('laudo-o-que-o-cpc-exige',r'laudo.*(cpc|exig|completo|prazo|atras|inconclus|nova pericia)'),
+('ate-onde-o-perito-vai',r'\blaudo|limites do perito'),
+('o-caminho-do-relato-2',r'(depoimento especial|entrevist|protocolo|relato).*(pergunt|relato|suges|sinais|memori|conta|falar|vicio|analise|credib)|repeticao de pergunta|falsas memorias'),
+('como-a-crianca-e-ouvida',r'depoimento especial|escuta especializada'),
+('estudo-psicossocial-assistente-tecnico',r'estudo (psicossocial|social)'),
+('acusado-pode-ter-assistente',r'acusad|criminal|inquerito|tribunal do juri'),
+('depoimento-especial-assistente-tecnico',r'assistente tecnico')]
+FORA={'estudopsicossocial':{'o-caminho-do-relato-2','como-a-crianca-e-ouvida','acusado-pode-ter-assistente','revisao-criminal-assistente-tecnico','depoimento-especial-assistente-tecnico'}}
+FIXAS={'robisonsouza':{'modelo-de-parecer-psicologico':'parecer-as-cinco-partes','exemplo-de-parecer-psicologico':'parecer-as-cinco-partes','quem-paga-honorarios-periciais-cpc':'quem-paga-o-assistente-2','honorarios-do-assistente-tecnico-como-sao-fixados-e-cobrados':'quem-paga-o-assistente-2','laudo-psicologico-para-processo-judicial':'laudo-o-que-o-cpc-exige','para-advogados':'depoimento-especial-assistente-tecnico','preciso-de-assistente-tecnico-urgente':'depoimento-especial-assistente-tecnico','preciso-de-assistente-tecnico':'estudo-psicossocial-assistente-tecnico','lista-de-conferencia-laudo-e-depoimento-especial':'laudo-o-que-o-cpc-exige','assistente-tecnico-em-depoimento-especial':'depoimento-especial-assistente-tecnico','assistente-tecnico-em-estudo-psicossocial':'estudo-psicossocial-assistente-tecnico','parecer-psicologico-para-revisao-criminal':'revisao-criminal-assistente-tecnico','assistente-tecnico-em-alienacao-parental-e-violencias':'laudo-na-alienacao-parental','quesitos-para-assistente-tecnico-psicologico':'o-seu-quesito-ajuda','como-contestar-um-laudo-psicologico-judicial':'ate-onde-o-perito-vai','assistente-tecnico-criminal':'acusado-pode-ter-assistente','assistente-tecnico-em-falsas-acusacoes':'o-caminho-do-relato-2'},
+'perito':{'o-dever-de-fundamentacao-cientifica-do-laudo-pericial':'ate-onde-o-perito-vai','erros-metodologicos-que-invalidam-o-laudo-psicologico':'laudo-o-que-o-cpc-exige','parecer-para-revisao-criminal':'revisao-criminal-assistente-tecnico','modelo-de-parecer-psicologico':'parecer-as-cinco-partes'},
+'depoimentoespecial':{'o-que-e-depoimento-especial':'como-a-crianca-e-ouvida','assistente-tecnico':'depoimento-especial-assistente-tecnico','analise-de-entrevista-forense':'o-caminho-do-relato-2','quanto-custa-assistente-tecnico':'quem-paga-o-assistente-2','escuta-especializada':'o-que-protege-a-crianca'},
+'estudopsicossocial':{'o-que-e-estudo-psicossocial':'estudo-psicossocial-assistente-tecnico','assistente-tecnico-estudo-psicossocial':'estudo-psicossocial-assistente-tecnico','laudo-psicossocial-desfavoravel':'laudo-o-que-o-cpc-exige','quais-perguntas-sao-feitas-no-estudo-psicossocial':'o-seu-quesito-ajuda'},
+'assistente':{'honorarios':'quem-paga-o-assistente-2','parecer-do-assistente-tecnico':'parecer-as-cinco-partes','quesitos-do-assistente-tecnico':'o-seu-quesito-ajuda','criminal':'acusado-pode-ter-assistente','assistente-tecnico-na-revisao-criminal':'revisao-criminal-assistente-tecnico','assistente-tecnico-na-alienacao-parental':'laudo-na-alienacao-parental','assistente-tecnico-no-depoimento-especial':'depoimento-especial-assistente-tecnico','assistente-tecnico-no-estudo-psicossocial':'estudo-psicossocial-assistente-tecnico','laudo-psicologico-desfavoravel-o-que-fazer':'laudo-o-que-o-cpc-exige','nova-pericia-psicologica':'ate-onde-o-perito-vai'}}
 def bloco(r,k):
-    tit,desc,_=V[k]; b=f'https://{DOM[r]}/assets/videos/{k}'
-    ld={'@context':'https://schema.org','@type':'VideoObject','name':tit,'description':desc,'thumbnailUrl':b+'-capa.webp','uploadDate':'2026-12-24T16:00:00-03:00','contentUrl':b+'.mp4','inLanguage':'pt-BR','duration':DUR[k]}
+    tit,base,desc=V27[k]; b=H27+k
     return ('<!-- video-site --><figure class="video-site" style="margin:1.8rem auto;max-width:320px">'
-     f'<video controls preload="none" playsinline width="720" height="1280" poster="/assets/videos/{k}-capa.webp" aria-label="{html.escape(tit)}" style="display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0c192d"><source src="/assets/videos/{k}.mp4" type="video/mp4"></video>'
-     f'<figcaption style="font-size:.9rem;text-align:center;margin-top:.5rem"><strong>{html.escape(tit)}</strong><br>{html.escape(desc)}</figcaption></figure>'
-     f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script><!-- /video-site -->')
-DUR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'videos_site_duracao.json')))
+     f'<video controls preload="none" playsinline width="720" height="1280" poster="{b}-capa.webp" aria-label="{html.escape(tit)}" style="display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0c192d"><source src="{b}.mp4" type="video/mp4"></video>'
+     f'<figcaption style="font-size:.9rem;text-align:center;margin-top:.5rem"><strong>{html.escape(tit)}</strong><br>{html.escape(desc)}<br><span style="opacity:.75">{html.escape(base)} · narração de IA</span></figcaption></figure>'
+     f'<script type="application/ld+json">{json.dumps(ld27(k),ensure_ascii=False)}</script><!-- /video-site -->')
 def poe(r,f,k):
     h=open(f,encoding='utf-8').read(); o=h; h=re.sub(r'<!-- video-site -->.*?<!-- /video-site -->','',h,flags=re.S)
     i=max(h.find('<article'),0) or h.find('<main'); fim=re.search(r'<h2[^>]*id="perguntas-frequentes"|<section class="rede27"|<footer',h[i:]); fim=i+fim.start() if fim else len(h)
@@ -34,21 +45,17 @@ def poe(r,f,k):
     return True
 if __name__=='__main__':
     for r in DOM:
-        c={}; ruim=[]
-        for f in sorted(glob.glob(f'{r}/_fila/*/index.html')):
-            t=N(re.search(r'<h1[^>]*>(.*?)</h1>',open(f,encoding='utf-8').read(),re.S).group(1))
-            k=next((k for k,v in V.items() if re.search(v[2],t)),None)
-            if r=='estudopsicossocial' and k=='perguntas-no-depoimento-especial': k=None
-            if not k and 'video-site' in open(f,encoding='utf-8').read():
-                x=open(f,encoding='utf-8').read(); open(f,'w',encoding='utf-8').write(re.sub(r'<!-- video-site -->.*?<!-- /video-site -->','',x,flags=re.S))
-            if k:
-                if poe(r,f,k): c[k]=c.get(k,0)+1
-                else: ruim.append(f)
-        P=dict(FIXAS.get(r,{}))
-        if r=='robisonsouza': P.update({os.path.basename(d):'assistente-tecnico-em-todo-o-brasil' for d in glob.glob(r+'/assistente-tecnico-em-psicologia-forense-*')})
-        n=0
-        for s,k in P.items():
-            f=f'{r}/{s}/index.html'
-            if os.path.exists(f) and poe(r,f,k): n+=1
+        c={}; ruim=[]; fix=dict(FIXAS.get(r,{}))
+        if r=='robisonsouza': fix.update({os.path.basename(d):'depoimento-especial-assistente-tecnico' for d in glob.glob(r+'/assistente-tecnico-em-psicologia-forense-*')})
+        alvo=[(f,None) for f in sorted(glob.glob(f'{r}/_fila/*/index.html'))]
+        alvo+=[(f,None) for f in sorted(glob.glob(f'{r}/*/index.html')+glob.glob(f'{r}/blog/*/index.html')) if 'video-site -->' in open(f,encoding='utf-8').read() and os.path.basename(os.path.dirname(f)) not in fix]
+        alvo+=[(f'{r}/{s}/index.html',k) for s,k in fix.items() if os.path.exists(f'{r}/{s}/index.html')]
+        for f,k in alvo:
+            x=open(f,encoding='utf-8').read(); t=N(re.search(r'<h1[^>]*>(.*?)</h1>',x,re.S).group(1))
+            k=k or next((k for k,v in R if re.search(v,t) and k not in FORA.get(r,())),None)
+            if not k:
+                if 'video-site -->' in x: open(f,'w',encoding='utf-8').write(re.sub(r'<!-- video-site -->.*?<!-- /video-site -->','',x,flags=re.S))
+                continue
+            if poe(r,f,k): c[k]=c.get(k,0)+1
             else: ruim.append(f)
-        print(r,c,'publicadas',n,'sem lugar',ruim[:8])
+        print(r,c,'sem lugar',ruim)
