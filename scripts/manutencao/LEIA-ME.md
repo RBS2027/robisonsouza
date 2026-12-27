@@ -23,3 +23,7 @@ território nacional, online ou presencial"; "condições de produção do relat
 credibilidade" como método; só afirmar o que tem fonte oficial.
 - Depois de rodar cidades.py (páginas de cidade novas), rodar completa_locais.py: acrescenta "O que enviar e o que é entregue" e a pergunta sobre prazo vencido (não repete se já existir).
 - fila_jw/: originais (markdown) dos artigos sobre falsas acusações e saúde mental de quem é acusado (nov/2026). Regra: a Dra. Jamily Wenceslau aparece só como crédito do documentário, com link para o site dela; não usar quadro de "indicação" de advogado nos artigos.
+
+## Vídeos novos (27/12/2026)
+- `videos2027.py`: seção "Vídeos novos" nas páginas /videos/ dos cinco sites e as 13 histórias em `/web-stories/`. Para incluir vídeo: pôr o arquivo leve (720 px) e a capa em `assets/videos/2027/`, a fala em `videos2027_falas.json` e o nome em `V`, `LISTA` e `HIST`.
+- `videos_site.py`: vídeo dentro dos artigos (publicados e na fila), só com o formato novo. Rodar depois de criar artigo novo.
