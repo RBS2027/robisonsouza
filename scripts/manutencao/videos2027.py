@@ -65,7 +65,7 @@ def historia(r,n,dest):
      f'<title>{e(t)} | História</title><meta name="viewport" content="width=device-width"><link rel="canonical" href="{u}"><meta name="description" content="{e(ds)}"><meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1"><link rel="icon" href="{ic}"><link rel="apple-touch-icon" href="{ap}">'
      f'<meta property="og:type" content="article"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(ds)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{u}capa.jpg"><meta name="twitter:card" content="summary_large_image">'
      f'<script type="application/ld+json">{json.dumps(J[0],ensure_ascii=False)}</script>{BP}<style amp-custom>amp-story{{font-family:Arial,sans-serif}}.t{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style></head>'
-     f'<body><amp-story standalone title="{e(t)}" publisher="Instituto Robison Souza" publisher-logo-src="https://{dom}{ap}" poster-portrait-src="{u}capa.jpg">{pg}<amp-story-auto-analytics gtag-id="{GA[r]}" layout="nodisplay"></amp-story-auto-analytics></amp-story></body></html>')
+     f'<body><amp-story standalone title="{e(t)}" publisher="Instituto Robison Souza" publisher-logo-src="https://{dom}{ap}" poster-portrait-src="{u}capa.jpg">{pg}<amp-story-auto-analytics gtag-id="{GA[r]}"></amp-story-auto-analytics></amp-story></body></html>')
     open(d+'/index.html','w',encoding='utf-8').write(h); return u
 if __name__=='__main__':
     for r in DOM:
