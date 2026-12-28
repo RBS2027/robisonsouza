@@ -32,7 +32,7 @@ credibilidade" como método; só afirmar o que tem fonte oficial.
 Rodar `python3 robisonsouza/scripts/manutencao/extra.py` em /home/claude e cumprir todo dia. O que puder, corrigir na mesma rodada, dentro dos limites da tarefa. Uma pessoa real tem de conseguir chegar ao WhatsApp em qualquer página.
 9. No ar: abrir com WebFetch a página inicial e o artigo mais novo de cada site; se não abrir, avisar.
 10. Celular e rapidez: imagem acima de 300 KB, imagem sem largura e altura, tabela ou vídeo que estoura a tela do celular.
-11. Contato que funciona: link do WhatsApp, da agenda e formulários em toda página de serviço e artigo.
+11. Botões e contato: rodar `botoes.py` (todo botão com nome e destino que existe) e conferir WhatsApp, agenda e formulários em toda página de serviço e artigo. No sitemap, nenhum endereço repetido.
 12. Imagens e vídeos: quebrados, sem descrição, sem capa, ou vídeo de tema diferente do artigo; imagem com pessoa ou criança identificável de caso real.
 13. Artigos parecidos no mesmo site (lista "titulos parecidos"): não apagar; diferenciar o texto, 1 por dia.
 14. Páginas sem nenhum link de outra página: ligar a 2 artigos do mesmo tema.
