@@ -9,6 +9,10 @@ DOM={'robisonsouza':'robisonsouza.com.br','perito':'peritoempsicologiaforense.co
 from videos2027 import V as V27,H as H27,F as F27,ld as ld27
 # ordem importa: o primeiro que casar com o título fica (27/12/2026: só vídeos do formato novo)
 R=[('da-para-trocar-o-perito',r'impedimento|suspeicao|(trocar|substitui).*perito'),
+('perito-pode-recusar',r'nomea.*perito|perito.*nomea|escusa'),
+('questionar-a-pericia-criminal',r'(contest|contra.?laudo|questiona|quesito).*(pericia|processo|laudo|pericial) criminal|laudo pericial criminal'),
+('quem-faz-a-pericia-criminal',r'pericia (criminal|forense)|perito (oficial|criminal)'),
+('perito-nomeado-e-agora',r'indica.*assistente tecnico'),
 ('segunda-pericia',r'segunda pericia|nova pericia'),
 ('assistente-acompanha-a-pericia',r'acompanha.*pericia'),
 ('a-crianca-ouvida-de-novo',r'nova oitiva|ouvida de novo|revitimiza|(repeti|segundo).*(oitiva|depoimento especial)'),
@@ -29,7 +33,7 @@ R=[('da-para-trocar-o-perito',r'impedimento|suspeicao|(trocar|substitui).*perito
 ('estudo-psicossocial-assistente-tecnico',r'estudo (psicossocial|social)'),
 ('acusado-pode-ter-assistente',r'acusad|criminal|inquerito|tribunal do juri'),
 ('depoimento-especial-assistente-tecnico',r'assistente tecnico')]
-FORA={'estudopsicossocial':{'o-caminho-do-relato-2','como-a-crianca-e-ouvida','acusado-pode-ter-assistente','revisao-criminal-assistente-tecnico','depoimento-especial-assistente-tecnico'}}
+FORA={'estudopsicossocial':{'questionar-a-pericia-criminal','quem-faz-a-pericia-criminal','o-caminho-do-relato-2','como-a-crianca-e-ouvida','acusado-pode-ter-assistente','revisao-criminal-assistente-tecnico','depoimento-especial-assistente-tecnico'}}
 FIXAS={'robisonsouza':{'modelo-de-parecer-psicologico':'parecer-as-cinco-partes','exemplo-de-parecer-psicologico':'parecer-as-cinco-partes','quem-paga-honorarios-periciais-cpc':'quem-paga-o-assistente-2','honorarios-do-assistente-tecnico-como-sao-fixados-e-cobrados':'quem-paga-o-assistente-2','laudo-psicologico-para-processo-judicial':'laudo-o-que-o-cpc-exige','para-advogados':'depoimento-especial-assistente-tecnico','preciso-de-assistente-tecnico-urgente':'depoimento-especial-assistente-tecnico','preciso-de-assistente-tecnico':'estudo-psicossocial-assistente-tecnico','lista-de-conferencia-laudo-e-depoimento-especial':'laudo-o-que-o-cpc-exige','assistente-tecnico-em-depoimento-especial':'depoimento-especial-assistente-tecnico','assistente-tecnico-em-estudo-psicossocial':'estudo-psicossocial-assistente-tecnico','parecer-psicologico-para-revisao-criminal':'revisao-criminal-assistente-tecnico','assistente-tecnico-em-alienacao-parental-e-violencias':'laudo-na-alienacao-parental','quesitos-para-assistente-tecnico-psicologico':'o-seu-quesito-ajuda','como-contestar-um-laudo-psicologico-judicial':'ate-onde-o-perito-vai','assistente-tecnico-criminal':'acusado-pode-ter-assistente','assistente-tecnico-em-falsas-acusacoes':'o-caminho-do-relato-2'},
 'perito':{'o-dever-de-fundamentacao-cientifica-do-laudo-pericial':'ate-onde-o-perito-vai','erros-metodologicos-que-invalidam-o-laudo-psicologico':'laudo-o-que-o-cpc-exige','parecer-para-revisao-criminal':'revisao-criminal-assistente-tecnico','modelo-de-parecer-psicologico':'parecer-as-cinco-partes'},
 'depoimentoespecial':{'o-que-e-depoimento-especial':'como-a-crianca-e-ouvida','assistente-tecnico':'depoimento-especial-assistente-tecnico','analise-de-entrevista-forense':'o-caminho-do-relato-2','quanto-custa-assistente-tecnico':'quem-paga-o-assistente-2','escuta-especializada':'escuta-e-depoimento-especial'},
