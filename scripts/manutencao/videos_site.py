@@ -12,6 +12,7 @@ R=[('da-para-trocar-o-perito',r'impedimento|suspeicao|(trocar|substitui).*perito
 ('segunda-pericia',r'segunda pericia|nova pericia'),
 ('assistente-acompanha-a-pericia',r'acompanha.*pericia'),
 ('a-crianca-ouvida-de-novo',r'nova oitiva|ouvida de novo|revitimiza|(repeti|segundo).*(oitiva|depoimento especial)'),
+('depoimento-especial-antecipado',r'antecipa(da|cao|do).*(prova|depoimento)|(prova|depoimento).*antecipa(da|cao|do)'),
 ('escuta-e-depoimento-especial',r'escuta especializada'),
 ('quando-chamar-o-assistente',r'(quando|prazo).*assistente tecnico'),
 ('revisao-criminal-assistente-tecnico',r'revisao criminal|condenad|trans[iu]t'),
