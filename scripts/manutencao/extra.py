@@ -11,7 +11,7 @@ for r,dom in S.items():
         P['/'+f[len(r)+1:-10]]=s
     n=len(P); idx={k:v for k,v in P.items() if 'noindex' not in v[:6000]}
     inl=collections.Counter()
-    noalt=L=[];noog=nowa=nowords=novid=nocal=0; brokenimg=set(); T=[]; big=0
+    L=[];noalt=noog=nowa=nowords=novid=nocal=0; brokenimg=set(); T=[]; big=0
     for k,s in idx.items():
         for h in set(re.findall(r'href="(?:https://(?:www\.)?'+re.escape(dom)+r')?(/[^"#?]*)',s)):
             if h!=k: inl[h if h.endswith('/') else h+'/']+=1
