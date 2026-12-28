@@ -18,7 +18,15 @@ if _posts_check and _posts_check[0].get('date') == HOJE.isoformat():
 fila = sorted(d for d in os.listdir('_fila') if os.path.isdir(os.path.join('_fila', d)))
 if not fila:
     print('fila vazia'); sys.exit(0)
-item = fila[0]
+sys.path.insert(0, 'scripts')
+import qualidade_texto as _qt  # trava de qualidade (28/12/2026)
+def _bom(pasta):
+    _p = _qt.checar(open(os.path.join(pasta, 'index.html'), encoding='utf-8').read())
+    if _p: print('::warning title=ARTIGO SEGURADO::' + pasta + ': ' + ' ; '.join(_p))
+    return not _p
+item = next((d for d in fila if _bom(os.path.join('_fila', d))), None)
+if item is None:
+    print('::error title=NENHUM ARTIGO PASSOU NA QUALIDADE::a fila precisa ser corrigida'); sys.exit(1)
 pasta = os.path.join('_fila', item)
 meta = json.load(open(os.path.join(pasta, 'meta.json'), encoding='utf-8'))
 slug, h1, desc = meta['slug'], meta['h1'], meta['desc']

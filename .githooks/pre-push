@@ -1,0 +1,3 @@
+#!/bin/sh
+# barra mudanca em massa antes de sair
+exec python3 scripts/trava_massa.py "$(git merge-base origin/main HEAD)" HEAD

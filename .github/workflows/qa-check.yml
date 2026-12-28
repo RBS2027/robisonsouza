@@ -17,7 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 50
+
+      - name: Trava de mudança em massa (títulos, descrições e datas)
+        if: github.event_name == 'push'
+        run: python3 scripts/trava_massa.py ${{ github.event.before }} ${{ github.sha }}
 
       - name: Rodar verificação (corrige o que é seguro, reporta o resto)
         run: python3 scripts/qa_check.py
