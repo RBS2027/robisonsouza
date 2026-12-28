@@ -27,3 +27,21 @@ credibilidade" como método; só afirmar o que tem fonte oficial.
 ## Vídeos novos (27/12/2026)
 - `videos2027.py`: seção "Vídeos novos" nas páginas /videos/ dos cinco sites e as 13 histórias em `/web-stories/`. Para incluir vídeo: pôr o arquivo leve (720 px) e a capa em `assets/videos/2027/`, a fala em `videos2027_falas.json` e o nome em `V`, `LISTA` e `HIST`.
 - `videos_site.py`: vídeo dentro dos artigos (publicados e na fila), só com o formato novo. Rodar depois de criar artigo novo.
+
+## Auditoria diária: o que olhar além do básico (ordem do Robison, 28/12/2026: "tem algo mais a olhar?")
+Rodar `python3 robisonsouza/scripts/manutencao/extra.py` em /home/claude e cumprir todo dia. O que puder, corrigir na mesma rodada, dentro dos limites da tarefa. Uma pessoa real tem de conseguir chegar ao WhatsApp em qualquer página.
+9. No ar: abrir com WebFetch a página inicial e o artigo mais novo de cada site; se não abrir, avisar.
+10. Celular e rapidez: imagem acima de 300 KB, imagem sem largura e altura, tabela ou vídeo que estoura a tela do celular.
+11. Contato que funciona: link do WhatsApp, da agenda e formulários em toda página de serviço e artigo.
+12. Imagens e vídeos: quebrados, sem descrição, sem capa, ou vídeo de tema diferente do artigo; imagem com pessoa ou criança identificável de caso real.
+13. Artigos parecidos no mesmo site (lista "titulos parecidos"): não apagar; diferenciar o texto, 1 por dia.
+14. Páginas sem nenhum link de outra página: ligar a 2 artigos do mesmo tema.
+15. Links para fora: conferir 15 por dia, em rodízio, com WebFetch (lista em /tmp/ext.json); trocar os que não abrem.
+16. Compartilhamento: título, descrição e imagem que aparecem no WhatsApp e nas redes.
+17. Ética do CFP (Código de Ética, art. 20; Resolução CFP 003/2007; Nota Técnica CFP 1/2022): nome, "psicólogo" e CRP visíveis; sem preço como propaganda, sem promessa de resultado, sem autopromoção contra outros, sem dado de caso.
+18. Privacidade: política de privacidade no ar e aviso nos formulários; nenhum nome de parte ou número de processo em segredo.
+19. Buscas por IA: resposta direta no começo, autor, data, FAQ e llms.txt atualizados.
+20. Segurança: página, script, link ou texto que nós não pusemos; cadeado (https) em tudo.
+21. Acessibilidade: letra legível, contraste, títulos em ordem, botões com nome.
+22. Leis e notícias novas do tema: se algo mudou, atualizar o artigo que trata disso, com a fonte oficial lida no dia.
+Cliques, posições e páginas aceitas pelo Google são conferidos todo dia pela tarefa das 2h27; a reescrita das páginas antigas, pela das 5h20.
