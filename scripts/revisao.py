@@ -15,7 +15,10 @@ n = 0
 for f in glob.glob('**/index.html', recursive=True):
     t = open(f, encoding='utf-8').read()
     n += 1
-    if '/assets/site.css' not in t: prob.append(f + ': sem css')
+    # historias AMP (web-stories) nao aceitam CSS externo: nelas o exigido e o <style amp-custom> (28/12/2026)
+    if '<html amp' in t[:200]:
+        if '<style amp-custom>' not in t: prob.append(f + ': AMP sem css')
+    elif '/assets/site.css' not in t: prob.append(f + ': sem css')
     if '_fila' not in f and '{{DATA}}' in t: prob.append(f + ': {{DATA}} nao substituido')
 fila = len(glob.glob('_fila/*/'))
 if fila < 5: prob.append(f'FILA BAIXA: {fila} artigos restantes')
