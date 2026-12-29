@@ -604,6 +604,15 @@ def main():
             lines.append(f"- **{rel}**: remover — viola diretriz do Google e decisão fixa do projeto")
         lines.append("")
 
+    import sys as _s; _s.path.insert(0, os.path.join(REPO, "scripts"))
+    import erros_conhecidos as _ec  # trava dos erros já corrigidos (28/12/2026)
+    voltou = [(os.path.relpath(f, REPO), x) for f in pages for x in _ec.erros(open(f, encoding="utf-8", errors="replace").read())]
+    if voltou:
+        lines.append(f"## \u26a0\ufe0f Erro já corrigido que voltou ({len(voltou)} caso(s))")
+        for rel, x in voltou[:15]:
+            lines.append(f"- **{rel}**: {x}")
+        lines.append("")
+
     title_violations = check_professional_title_violation()
     if title_violations:
         lines.append(f"## \u26a0\ufe0f \"Psicólogo Jurídico\" usado como título ({len(title_violations)} caso(s))")
@@ -726,7 +735,7 @@ def main():
         lines.append("")
 
     report = "\n".join(lines)
-    has_manual_issues = bool(struct_errors or dup_titles or seo_issues or img_no_alt or broken_links or sitemap_issues or dup_in_fila or fila_vs_published or wrong_domain_scripts or self_serving_review or title_violations or sitemap_wrong_domain or blog_listing_issues or oversized_images or corrupted_schema_urls or schema_mismatches or missing_twitter_card or rss_error or insecure_links or missing_trailing_slash or stale_fila_refs or missing_assets or stale_css_preload or a11y_issues)
+    has_manual_issues = bool(struct_errors or dup_titles or seo_issues or img_no_alt or broken_links or sitemap_issues or dup_in_fila or fila_vs_published or wrong_domain_scripts or self_serving_review or title_violations or sitemap_wrong_domain or blog_listing_issues or oversized_images or corrupted_schema_urls or schema_mismatches or missing_twitter_card or rss_error or insecure_links or missing_trailing_slash or stale_fila_refs or missing_assets or stale_css_preload or a11y_issues or voltou)
 
     with open(os.environ.get("GITHUB_STEP_SUMMARY", "/tmp/qa_summary.md"), "a", encoding="utf-8") as fh:
         fh.write(report if report else "## ✅ Tudo limpo — nenhum problema encontrado.\n")

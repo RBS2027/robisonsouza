@@ -2,7 +2,9 @@
 """Trava de qualidade do texto (ordem do Robison, 28/12/2026: "para que nunca mais ocorra isso").
 Uso: python3 scripts/qualidade_texto.py --fila | --publicados | arquivo.html
 publicar.py chama aprovado(html): artigo reprovado nao sai; publica-se o proximo bom da fila."""
-import re, sys, html, glob, collections
+import re, sys, os, html, glob, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from erros_conhecidos import erros as _erros  # erros já corrigidos em 28/12/2026: não podem voltar
 CLICHE = r'\b(?:fundamental|fundamentais|essencia(?:l|is)|crucia(?:l|is)|robust[oa]s?|indispensáve(?:l|is)|imprescindíve(?:l|is)|estratégic[oa]s?|pilar(?:es)?|primordia(?:l|is)|holístic[oa]s?|verdade real|é importante (?:ressaltar|destacar|notar)|vale (?:ressaltar|destacar)|torna-se vital|nesse cenário|nesse contexto)\b'
 VEDADO = {r'perito assistente': 'usar "assistente técnico"', r'(?-i:Perito do TJSP)': 'titulo vedado', r'99740[- ]?2674': 'telefone antigo',
           r'especialista reconhecid[oa] pel[oa] (?:CRP|CFP)': 'titulo vedado', r'(?:consulta|avaliação|análise) (?:inicial )?gratuita': 'nao dizer gratuita',
@@ -38,6 +40,7 @@ def checar(t):
     if not re.search(r'\b[Aa]rt(?:s|igos?)?\.? ?\d|\bLei (?:n[ºo°.]* ?)?\d|Resolução|Decreto|Súmula|CPC|CPP|\bECA\b', x) and not re.search(r'>\s*(?:<strong>)?\s*Refer[êe]ncias|\((?:[A-ZÀ-Ú][^()]{2,60},? )?(?:19|20)\d\d\)', t): p.append('sem nenhuma fonte: nem lei, nem norma, nem referencia')
     for a, m in VEDADO.items():
         if re.search(a, x, re.I): p.append(m)
+    p += ['ERRO CONHECIDO: ' + z for z in _erros(t)]
     return p
 def aprovado(t): return not checar(t)
 if __name__ == '__main__':
