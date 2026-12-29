@@ -9,6 +9,11 @@
 "leitor": "leitor 2-F2",
 "marca": "62c04eb51434b5de"
 },
+"assistente-tecnico-e-litigancia-de-ma-fe-em-processo-de-familia-o-pape": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "b2e6f122e939c8b2"
+},
 "assistente-tecnico-e-testemunha-infantil-em-processo-civel-diferencas": {
 "data": "2026-12-29",
 "leitor": "leitor 2-F2",
@@ -54,6 +59,11 @@
 "leitor": "leitor 2-F3",
 "marca": "de42633bcf5fced6"
 },
+"depoimento-especial-e-abuso-por-parente-jovem-da-familia-extensa": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "1a86754a4e121110"
+},
 "depoimento-especial-e-confusao-de-identidade-do-agressor": {
 "data": "2026-12-29",
 "leitor": "leitor 2-F3",
@@ -64,6 +74,11 @@
 "leitor": "leitor 2-F3",
 "marca": "907c11e895450a6b"
 },
+"depoimento-especial-e-relatos-envolvendo-luto-e-testemunho-de-morte": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "a5ad9f0e45184f51"
+},
 "fontes-colaterais-na-pericia-psicologica-quem-o-perito-deve-ouvir-e-co": {
 "data": "2026-12-29",
 "leitor": "leitor 2-F3",
@@ -73,6 +88,21 @@
 "data": "2026-12-29",
 "leitor": "leitor 2-F2",
 "marca": "4888a647c46bde04"
+},
+"laudo-psicologico-com-autocitacao-excessiva-sinal-de-alerta-tecnico": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "49a191df87d8ca02"
+},
+"laudo-psicologico-com-citacao-incorreta-de-literatura-como-isso-enfraq": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "e8be54cc895a0218"
+},
+"laudo-psicologico-com-comparacao-indevida-entre-genitores-vicio-tecnic": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "86a2d9e002e421d1"
 },
 "laudo-psicologico-com-conclusao-generica-por-que-isso-e-vicio-tecnico": {
 "data": "2026-12-29",
@@ -94,6 +124,16 @@
 "leitor": "leitor 2-F2",
 "marca": "3067e1b119572eaf"
 },
+"laudo-psicologico-com-instrumento-nao-validado-como-identificar-esse-v": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "cc8fa2a43915ab09"
+},
+"laudo-psicologico-com-terminologia-desatualizada-sinal-de-alerta-tecni": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "d20037b86eb4a08d"
+},
 "laudo-psicologico-feito-sem-ouvir-uma-das-partes-vale-como-prova": {
 "data": "2026-12-29",
 "leitor": "leitor F1",
@@ -103,6 +143,11 @@
 "data": "2026-12-29",
 "leitor": "leitor 2-X1",
 "marca": "5b5fcb5db4659749"
+},
+"laudo-psicologico-sem-registro-de-recusa-de-colaboracao-vicio-de-trans": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "5b7053610f507011"
 },
 "meu-advogado-disse-que-nao-precisa-de-assistente-tecnico-quando-isso-e": {
 "data": "2026-12-29",
@@ -118,6 +163,11 @@
 "data": "2026-12-29",
 "leitor": "leitor F1",
 "marca": "37a9e0c1fe226cb1"
+},
+"o-legado-do-depoimento-especial-para-a-protecao-infantil-no-brasil": {
+"data": "2026-12-29",
+"leitor": "leitor 2-P2",
+"marca": "7fcce17d1d54feca"
 },
 "o-parecer-do-assistente-tecnico-pode-ser-usado-contra-o-proprio-client": {
 "data": "2026-12-29",
