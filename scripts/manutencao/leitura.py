@@ -20,6 +20,12 @@ def mapa():
     return M
 def lidos(t):
     f=f'{AQ}/leitura_{t}.txt'; return {l.split(' ')[1].strip() for l in open(f)} if os.path.exists(f) else set()
+def reservados():
+    # páginas entregues aos agentes da conversa principal; a reserva vale até 2 dias
+    f=AQ+'/leitura_reserva.txt'
+    if not os.path.exists(f): return set()
+    lim=str(datetime.date.today()-datetime.timedelta(days=1))
+    return {l.split(' ')[1].strip() for l in open(f) if l.split(' ')[0]>=lim}
 def main():
     a=sys.argv[1:]; O=json.load(open(AQ+'/leitura_ordem.json'))
     if a[0]=='texto':
@@ -29,7 +35,7 @@ def main():
         b=re.sub(r'(?s)<(script|style|nav|footer|header|noscript)\b.*?</\1>','',h[i:j if j>i else len(h)]); b=re.sub(r'<(h[1-6]|p|li|tr|dt|dd|figcaption)\b[^>]*>',r'\n',b); print(re.sub(r'\n\s*\n+','\n',re.sub(r'[ \t]+',' ',html.unescape(re.sub('<[^>]+>',' ',b))))); return
     M=mapa()
     if a[0]=='proximos':
-        L=[k for k in O[a[1]] if k in M and k not in lidos(a[1])]
+        L=[k for k in O[a[1]] if k in M and k not in lidos(a[1])]; R=reservados(); print(len([k for k in L if k in R]),'com os agentes'); L=[k for k in L if k not in R]
         for k in L[:int(a[2])]: print(M[k])
         print('faltam na turma',a[1],':',len(L))
     if a[0]=='feito':
