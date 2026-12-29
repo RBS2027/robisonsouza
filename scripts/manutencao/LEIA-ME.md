@@ -45,3 +45,9 @@ Rodar `python3 robisonsouza/scripts/manutencao/extra.py` em /home/claude e cumpr
 21. Acessibilidade: letra legível, contraste, títulos em ordem, botões com nome.
 22. Leis e notícias novas do tema: se algo mudou, atualizar o artigo que trata disso, com a fonte oficial lida no dia.
 Cliques, posições e páginas aceitas pelo Google são conferidos todo dia pela tarefa das 2h27; a reescrita das páginas antigas, pela das 5h20.
+
+## Fila de melhoria (28/12/2026, 21h, ordem do Robison: "não espere mais eu perguntar, faça")
+Cumprir todo dia, na auditoria das 3h, sem perguntar, dentro do limite de 20 páginas publicadas por dia:
+A. Lei em todo artigo: rodar `afere.py` (raiz /home/claude; cópia em scripts/manutencao). Artigo "sem base legal" recebe a seção "O que diz a lei", com texto próprio e link oficial (modelo: `base_legal.py`). Em 28/12 eram 31 e ficaram 0.
+B. Vídeo no padrão novo: artigos publicados que só têm vídeo antigo do YouTube e cujo título casa com um tema de `videos_site.py` (R): 15 por dia, começando pelos mais acessados. Usar `poe()`; sem tema que case, deixar como está.
+C. Páginas de estado com texto quase igual (medido em 28/12, trechos repetidos): depoimentoespecial: Mato Grosso e Mato Grosso do Sul 73%, Rio Grande do Norte e Rio Grande do Sul 72%, Paraíba e Vale do Paraíba 62%; estudopsicossocial: os mesmos pares 81%, 79% e 75%. Reescrever 3 por dia com fato local de fonte oficial (tribunal, varas, salas de depoimento especial), até ficar abaixo de 40%. Depois medir as demais páginas de estado e continuar. Os outros 19 pares só têm título parecido: texto diferente (9% a 28%), não mexer no título.
