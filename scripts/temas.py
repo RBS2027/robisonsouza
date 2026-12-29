@@ -41,7 +41,17 @@ def classifica(A):
     for s, *_ in TEMAS:                      # tema pequeno demais vai para o grupo geral
         if 0 < len(G[s]) < 4: G[RESTO[0]] += G[s]; G[s] = []
     return {s: sorted(v, key=lambda a: a['data'], reverse=True) for s, v in G.items() if v}
+def preserva(slug, desc, corpo):
+    """Página que já existe: mantém a descrição revisada à mão e só muda a data quando a lista de artigos muda
+    (o Google orienta a não trocar a data sem mudança real de conteúdo; 29/12/2026)."""
+    f = slug.strip('/') + '/index.html'
+    if not os.path.exists(f): return desc, HOJE
+    v = open(f, encoding='utf-8').read(); i = v.find('<article'); v2 = v[i:v.find('</article>', i)]
+    d = re.search(r'<meta name="description" content="([^"]*)"', v); dm = re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})', v)
+    links = lambda x: set(re.findall(r'<h3><a href="([^"]+)"', x))
+    return (html.unescape(d.group(1)) if d and d.group(1).strip() else desc), (dm.group(1) if dm and links(v2) == links(corpo) else HOJE)
 def pagina(modelo, slug, titulo, h1, desc, rotulo, corpo, trilha):
+    desc, data = preserva(slug, desc, corpo)
     url = f'https://{DOM}/{slug}/' ; t = modelo; e = html.escape
     t = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', t, count=1, flags=re.S)
     for sel in ('name="description"', 'property="og:description"', 'name="twitter:description"'): t = re.sub(r'(<meta %s content=")[^"]*(")' % sel, lambda m: m.group(1) + e(desc) + m.group(2), t, count=1)
@@ -49,7 +59,7 @@ def pagina(modelo, slug, titulo, h1, desc, rotulo, corpo, trilha):
     t = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), t, count=1)
     t = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), t, count=1)
     t = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">', t, count=1)
-    lds = [json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc, "url": url, "inLanguage": "pt-BR", "dateModified": HOJE}, ensure_ascii=False),
+    lds = [json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc, "url": url, "inLanguage": "pt-BR", "dateModified": data}, ensure_ascii=False),
            json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": f'https://{DOM}{u}'} for i, (n, u) in enumerate(trilha)]}, ensure_ascii=False)]
     t = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\s*', '', t, flags=re.S)
     t = t.replace('</head>', ''.join(f'<script type="application/ld+json">{x}</script>' for x in lds) + '</head>', 1)
