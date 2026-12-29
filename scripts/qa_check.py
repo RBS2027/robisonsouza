@@ -606,7 +606,11 @@ def main():
 
     import sys as _s; _s.path.insert(0, os.path.join(REPO, "scripts"))
     import erros_conhecidos as _ec  # trava dos erros já corrigidos (28/12/2026)
+    import indice as _ix  # índice "Neste artigo" com link para seção que não existe (29/12/2026)
+    _qb = [(os.path.relpath(f, REPO), _ix.quebrados(open(f, encoding="utf-8", errors="replace").read())) for f in pages if f.endswith("index.html")]
+    voltou_ix = [(r, "índice quebrado: " + ", ".join(q[:3])) for r, q in _qb if q]
     voltou = [(os.path.relpath(f, REPO), x) for f in pages if "_fila/" not in f.replace(os.sep, "/") for x in _ec.erros(open(f, encoding="utf-8", errors="replace").read())]  # a fila tem trava propria na publicacao (qualidade_texto.liberado)
+    voltou += voltou_ix
     if voltou:
         lines.append(f"## \u26a0\ufe0f Erro já corrigido que voltou ({len(voltou)} caso(s))")
         for rel, x in voltou[:15]:
