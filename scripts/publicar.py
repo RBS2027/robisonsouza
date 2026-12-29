@@ -8,7 +8,7 @@ import subprocess as _sp, sys as _sy
 _sp.run([_sy.executable, 'scripts/serie_jw.py'], check=False)
 import atexit as _ae
 _ae.register(lambda: _sp.run([_sy.executable, 'scripts/titulos_ordem.py'], check=False))
-HOJE = datetime.date.today()
+HOJE = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).date()
 MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
 # TRAVA DE IDEMPOTENCIA: se o artigo mais recente ja tem a data de hoje, nao publica de novo
 # (protege contra disparo manual/watchdog no mesmo dia em que o cron ja rodou)
