@@ -62,6 +62,7 @@ def video_de(h):
 
 def player(vid, tit, tipo):
     larg, prop = ('640px', '16/9') if tipo == 'long' else ('300px', '9/16')
+    return ''  # 28/12/2026: sem vídeo antigo do YouTube; o vídeo do tema fica no artigo (videos_todos.py)
     return (f'<div style="max-width:{larg};margin:0 auto 1.4rem"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{html.escape(tit)}" '
             f'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '
             f'style="display:block;width:100%;aspect-ratio:{prop};border:0;border-radius:14px"></iframe>'
