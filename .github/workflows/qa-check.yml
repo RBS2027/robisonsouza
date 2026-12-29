@@ -23,6 +23,10 @@ jobs:
         if: github.event_name == 'push'
         run: python3 scripts/trava_massa.py ${{ github.event.before }} ${{ github.sha }}
 
+      - name: A qualidade não pode cair
+        if: github.event_name == 'push'
+        run: python3 scripts/nao_regride.py ${{ github.event.before }} ${{ github.sha }}
+
       - name: Rodar verificação (corrige o que é seguro, reporta o resto)
         run: python3 scripts/qa_check.py
 

@@ -32,6 +32,22 @@ E = [
  (r'análise gratuita|gratuitamente a an', 'nunca oferecer serviço sem custo'),
  (r'<meta name="description" content="[^"]*(…|\.\.\.|,\.)"', 'descrição cortada'),
  (r'youtube-nocookie\.com/embed/(?!BQcNbcM_h_o)', 'vídeo antigo; usar o vídeo novo (videos_todos.py)'),
+ (r'(?:[Ss]em|[Nn]ão tem|nem) (?:contato com|atendimento à|atender) [^.()]{3,90}\((?:<a [^>]*>)?Res(?:olução|\.) CFP (?:nº )?0?8/2010(?:</a>)?\)', 'a Res. CFP 8/2010 não proíbe contato; escrever "sem avaliar a criança (Resolução CFP nº 08/2010, art. 8º)"'),  # 29/12/2026, conferido na fonte
+ (r'assistente técnico no momento da admissão da prova', 'o CPP, art. 159, § 3º, não fixa momento para indicar assistente; quesitos até o ato da diligência (art. 176)'),  # 29/12/2026, conferido na fonte
+ (r'(?:veda|vedação de|impugnar(?: qualquer)?|impugnação de) laudo derivado|Laudo derivado d[eo] depoimento especial(?: é vedado|</td>)', 'a Res. 16/2026, art. 4º, § 7º, veda relatório ou estudo psicológico decorrente da entrevista'),  # 29/12/2026, conferido na fonte
+ (r'dentro dos dados e da competência', 'Res. CFP 6/2019, art. 13: dados e demanda'),  # 29/12/2026, conferido na fonte
+ (r'ultrapassa a competência \((?:CPC, art\. 473|art\. 13 da Res)', 'CPC, art. 473, § 2º: limites da designação'),  # 29/12/2026, conferido na fonte
+ (r'não conclui sobre fato \(Res\. CFP 0?6/2019', 'o art. 14 diz o que é parecer: responde a uma questão técnica'),  # 29/12/2026, conferido na fonte
+ (r'fontes e limites de cada inferência', 'Res. CFP 6/2019, art. 13, §§ 4º e 5º: procedimentos e nada sem sustentação em fatos ou teorias'),  # 29/12/2026, conferido na fonte
+ (r'intimação da nomeação (?:do perito )?ou da determinação|Em ambos os casos a parte pode indicar assistente|Em ambas, a parte tem 15 dias', 'CPC, art. 465, § 1º: o prazo é da intimação da nomeação do perito; equipe do tribunal: pedir a mesma oportunidade'),  # 29/12/2026, conferido na fonte
+ (r'como cada um se conduz em relação à criança', 'Lei 12.318, art. 5º, § 1º: como a criança se manifesta sobre a acusação contra genitor'),  # 29/12/2026, conferido na fonte
+ (r'privado de liberdade — salvo se contrária', 'o ECA, art. 19, § 4º, não tem essa ressalva; motivo grave é CC, art. 1.586'),  # 29/12/2026, conferido na fonte
+ (r'assistente técnico ao lado da parte que o indicou', 'Res. 16/2026, art. 5º, § 3º: auxilia a parte'),  # 29/12/2026, conferido na fonte
+ (r'\(ECA, arts\. (?:112 e 186|186 e 112)\)', 'quesitos: regras gerais da legislação processual (ECA, art. 152)'),  # 29/12/2026, conferido na fonte
+ (r'acesso ao material da perícia \(art\. 466|Material bruto \(art\. 466', 'CPC, art. 466, § 2º: acesso às diligências e aos exames'),  # 29/12/2026, conferido na fonte
+ (r'bloco único de perguntas|em bloco único (?:ao|via) ', 'Res. 16/2026, art. 5º, § 4º: em bloco, de preferência único'),  # 29/12/2026, conferido na fonte
+ (r'enviado (?:pela Câmara (?:dos Deputados )?)?ao Senado em (?:11/11|novembro)', 'PL 2.812/2022: remetido ao Senado em 15/12/2026'),  # 29/12/2026, conferido na fonte
+ (r'base também do modelo brasileiro PBEF|NICHD e derivados, como o Protocolo Brasileiro', 'o Protocolo Brasileiro foi adaptado do NCAC'),  # 29/12/2026, conferido na fonte
 ]
 C = [(re.compile(a), a, b) for a, b in E]
 def erros(h):

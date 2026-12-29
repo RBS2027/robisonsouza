@@ -1,3 +1,4 @@
 #!/bin/sh
-# barra mudanca em massa antes de sair
-exec python3 scripts/trava_massa.py "$(git merge-base origin/main HEAD)" HEAD
+# barra mudanca em massa e queda de qualidade antes de sair
+b="$(git merge-base origin/main HEAD)"
+python3 scripts/trava_massa.py "$b" HEAD && exec python3 scripts/nao_regride.py "$b" HEAD

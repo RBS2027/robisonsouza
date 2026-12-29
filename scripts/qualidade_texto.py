@@ -43,8 +43,42 @@ def checar(t):
     p += ['ERRO CONHECIDO: ' + z for z in _erros(t)]
     return p
 def aprovado(t): return not checar(t)
+# PADRAO ALTO (ordem do Robison, 29/12/2026: "nunca mais publique nada nessa qualidade! sempre com qualidade elevada, alto padrão técnico, ético e profissional")
+OFICIAL = r'href="https?://[^"]*(?:planalto\.gov\.br|cnj\.jus\.br|cfp\.org\.br|cnmp\.mp\.br|\.jus\.br|\.gov\.br)'
+def alto(t):
+    p = checar(t); x = corpo(t); n = len(x.split()); c = len(re.findall(CLICHE, x.lower()))
+    if n < 900: p.append(f'menos de 900 palavras: {n}')
+    if c * 1000 / max(n, 1) > 5: p.append(f'frases feitas: {c} em {n} palavras (maximo 5 por mil)')
+    if not re.search(OFICIAL, t): p.append('sem link para a fonte oficial da norma')
+    if '<table' not in t: p.append('sem tabela')
+    if '"FAQPage"' not in t: p.append('sem perguntas frequentes')
+    if re.search(r'\bAT\b', x): p.append('sigla "AT": escrever assistente técnico')
+    return p
+def marca(t):
+    import hashlib; return hashlib.sha1(corpo(t).encode()).hexdigest()[:16]
+def liberado(slug, t):
+    """Lista do que impede publicar. Só sai artigo no padrao alto, lido por inteiro por leitor diferente de quem escreveu, com as leis conferidas na fonte (scripts/aprovados.json). Mudou o texto depois da leitura: perde a aprovacao."""
+    import json
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aprovados.json')
+    a = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    slug = re.sub(r'^\d+-', '', slug); p = alto(t)
+    if a.get(slug, {}).get('marca') != marca(t): p.append('sem segunda leitura aprovada para este texto')
+    return p
 if __name__ == '__main__':
     a = sys.argv[1:] or ['--fila']
+    if a[0] == '--aprovar':  # --aprovar LEITOR pasta... : só depois da leitura integral e da lei conferida na fonte
+        import json, datetime
+        f = 'scripts/aprovados.json'; d = json.load(open(f)) if os.path.exists(f) else {}
+        for s in a[2:]:
+            s = s.strip('/').split('/')[-1]; t = open(f'_fila/{s}/index.html', encoding='utf-8').read(); q = alto(t)
+            if q: print('NAO APROVADO', s, ' ; '.join(q)); continue
+            d[re.sub(r'^\d+-', '', s)] = {'marca': marca(t), 'leitor': a[1], 'data': datetime.date.today().isoformat()}; print('aprovado', s)
+        json.dump(d, open(f, 'w'), ensure_ascii=False, indent=0, sort_keys=True); sys.exit()
+    if a[0] == '--liberados':
+        r = [(s, liberado(s, open(f'_fila/{s}/index.html', encoding='utf-8').read())) for s in sorted(z for z in os.listdir('_fila') if os.path.isdir('_fila/' + z))]
+        for s, q in r:
+            if q: print(s, '|', ' ; '.join(q))
+        print(f'LIBERADOS: {sum(not q for _, q in r)} de {len(r)}'); sys.exit()
     fs = sorted(glob.glob('_fila/*/index.html')) if a[0] == '--fila' else sorted(glob.glob('*/index.html') + glob.glob('blog/*/index.html')) if a[0] == '--publicados' else a
     bad = 0
     for f in fs:

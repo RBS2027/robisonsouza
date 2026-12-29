@@ -606,7 +606,7 @@ def main():
 
     import sys as _s; _s.path.insert(0, os.path.join(REPO, "scripts"))
     import erros_conhecidos as _ec  # trava dos erros já corrigidos (28/12/2026)
-    voltou = [(os.path.relpath(f, REPO), x) for f in pages for x in _ec.erros(open(f, encoding="utf-8", errors="replace").read())]
+    voltou = [(os.path.relpath(f, REPO), x) for f in pages if "_fila/" not in f.replace(os.sep, "/") for x in _ec.erros(open(f, encoding="utf-8", errors="replace").read())]  # a fila tem trava propria na publicacao (qualidade_texto.liberado)
     if voltou:
         lines.append(f"## \u26a0\ufe0f Erro já corrigido que voltou ({len(voltou)} caso(s))")
         for rel, x in voltou[:15]:

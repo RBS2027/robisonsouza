@@ -690,3 +690,6 @@ footer.site .rd27-card span .rd27-nota{display:block;font-family:'Montserrat',Ar
 @media(max-width:700px){.cartao .migalha,.rede27-r,.rd27-sites a i,.colunas.rd27 h3.ft,.rd27-cols h3,.rd27-card b,.rd27-nota,.rd27-perfis b,.rotulo,.prosa .migalha,.prosa .migalha a,.assinatura .chip,.avaliacao .fonte,.wrap.grade small,.badges .badge,.trilhas-t,.ticker-faixa span{font-size:12px!important}}
 /* legivel-celular-2027b: selos em uma linha */
 @media(max-width:700px){.badges .badge{letter-spacing:.02em!important;padding-left:.75rem!important;padding-right:.75rem!important;white-space:nowrap}}
+
+/* tabela larga rola no celular em vez de ser cortada (29/12/2026) */
+@media(max-width:900px){article.prose table,article.prosa table,.prosa table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
