@@ -24,9 +24,9 @@ for hub,labels in HUBS[site].items():
     f=os.path.join(ROOT,hub,'index.html')
     if not os.path.isfile(f): print('sem página',hub); continue
     t=open(f,encoding='utf-8').read()
-    # vídeo que ficou dentro do bloco sai para antes dele, para nunca ser apagado
-    v=re.search(r'<!-- hub-serie -->(?:(?!<!-- /hub-serie -->).)*?(<!-- video-site -->.*?<!-- /video-site -->)',t,re.S)
-    if v: t=t.replace(v[1],'',1).replace('<!-- hub-serie -->',v[1]+'\n<!-- hub-serie -->',1); open(f,'w',encoding='utf-8').write(t)
+    # foto ou vídeo que ficou dentro do bloco sai para antes dele, para nunca ser apagado
+    v=re.search(r'(<!-- hub-serie --><section class="hub-serie"[^>]*>)(.*?)(<h2 id="serie-de-artigos">)',t,re.S)
+    if v and v[2].strip(): t=t[:v.start()]+v[2]+v[1]+v[3]+t[v.end():]; open(f,'w',encoding='utf-8').write(t)
     base=re.sub(r'\n?<!-- hub-serie -->.*?<!-- /hub-serie -->\n?','',t,flags=re.S)
     itens=[s for s in S if s[0]==site and (labels is None or s[3] in labels)
            and os.path.isfile(os.path.join(ROOT,PRE[site]+s[1],'index.html'))
