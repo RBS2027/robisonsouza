@@ -102,8 +102,11 @@
     var b=document.createElement('div'); b.setAttribute('role','dialog'); b.setAttribute('aria-label','Aviso de cookies');
     b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:0 auto;background:#0b1f3a;color:#fff;padding:14px 16px;border-radius:10px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)';
     b.innerHTML='Este site usa cookies essenciais e de medição de audiência para funcionar e melhorar a experiência. Saiba mais na <a href="/politica-de-privacidade/" style="color:#d4af37;text-decoration:underline">Política de Privacidade</a>. <button type="button" style="margin-left:8px;background:#d4af37;color:#0b1f3a;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer">Entendi</button>';
-    b.querySelector('button').onclick=function(){ try{localStorage.setItem('rs_ck','1');}catch(e){} b.remove(); };
+    b.querySelector('button').onclick=function(){ try{localStorage.setItem('rs_ck','1');}catch(e){} b.remove(); sobe(); };
     document.body.appendChild(b);
+    /* no celular o aviso cobria o botão do WhatsApp: sobe o botão enquanto o aviso está aberto */
+    function sobe(){ var z=document.querySelectorAll('.zap,.zap-flutuante'),i; for(i=0;i<z.length;i++) z[i].style.bottom=(b.isConnected&&window.innerWidth<1100)?(b.offsetHeight+24)+'px':''; }
+    sobe(); window.addEventListener('resize',sobe); window.addEventListener('load',sobe);
   }
   if(document.body) mk(); else document.addEventListener('DOMContentLoaded',mk);
 })();
