@@ -48,6 +48,8 @@ E = [
  (r'bloco único de perguntas|em bloco único (?:ao|via) ', 'Res. 16/2026, art. 5º, § 4º: em bloco, de preferência único'),  # 29/12/2026, conferido na fonte
  (r'enviado (?:pela Câmara (?:dos Deputados )?)?ao Senado em (?:11/11|novembro)', 'PL 2.812/2022: remetido ao Senado em 15/12/2026'),  # 29/12/2026, conferido na fonte
  (r'base também do modelo brasileiro PBEF|NICHD e derivados, como o Protocolo Brasileiro', 'o Protocolo Brasileiro foi adaptado do NCAC'),  # 29/12/2026, conferido na fonte
+ (r'(?:[Rr]esposta|[Rr]etorno|[Rr]espondo|[Rr]etornamos|[Aa]valiação inicial(?: sai)?)(?: ao escritório)?(?: sai| chega)? em (?:até )?24 ?(?:horas|h\b)(?!["”])', 'ordem dele, 29/12/2026: não prometer resposta em 24 horas'),
+ (r'10% de desconto|R\$ ?4\.860', 'ordem dele, 29/12/2026: sem desconto nos sites (Código de Ética, art. 20)'),
 ]
 C = [(re.compile(a), a, b) for a, b in E]
 def erros(h):
