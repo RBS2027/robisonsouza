@@ -693,3 +693,6 @@ footer.site .rd27-card span .rd27-nota{display:block;font-family:'Montserrat',Ar
 
 /* tabela larga rola no celular em vez de ser cortada (29/12/2026) */
 @media(max-width:900px){article.prose table,article.prosa table,.prosa table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
+
+/* selo comprido quebra em duas linhas no celular */
+@media(max-width:640px){.badge,.heroi .badge{max-width:100%;white-space:normal!important;box-sizing:border-box;line-height:1.35}}
