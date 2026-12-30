@@ -26,6 +26,8 @@ jobs:
             -H "Content-Type: application/json; charset=utf-8" \
             -d '{"host":"robisonsouza.com.br","key":"9464809730abec9a7e1cbb95623945ff","keyLocation":"https://robisonsouza.com.br/9464809730abec9a7e1cbb95623945ff.txt","urlList":["${{ steps.publicar.outputs.url }}"]}' \
             || echo "IndexNow ping falhou (nao critico, nao interrompe a publicacao)"
+      - name: Nada pode sumir das paginas (devolve a versao anterior)
+        run: python3 scripts/nada_sumiu.py --restaura
       - name: Commit e push
         run: |
           git config user.name "robo-perito"

@@ -62,3 +62,7 @@ REGRAS DE 28/12/2026, 22h (Robison: "Tudo que corrigimos hoje aprenda para não 
 3. Artigo novo na fila, nesta ordem: videos_todos.py, videos_relacionados.py, enriquece.py. Tabela mudou: quadros_refaz.py. Descrição mudou: cartoes.py.
 4. O item B (15 vídeos por dia) está cumprido: todo artigo já tem o vídeo novo. Quando sair vídeo novo de um tema, pôr a regra dele em videos_todos.py e trocar nos artigos daquele tema.
 5. Reconferir no planalto.gov.br 10 páginas por dia das que tiveram lei corrigida sem abrir a fonte oficial.
+
+## Nada some das páginas (30/12/2026)
+`scripts/nada_sumiu.py`, igual nos 5 sites: na publicação diária, devolve a versão anterior da página que perdeu vídeo, foto, WhatsApp, título, formulário, links ou texto; em todo envio, barra. Troca de propósito: endereço da página em `scripts/pode_mudar.txt`.
+Registro da auditoria das 3h: `scripts/manutencao/registro-auditoria.md`, uma entrada por dia.
