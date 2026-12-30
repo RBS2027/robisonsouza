@@ -26,43 +26,8 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function wa(text) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(text); }
-  function isWa(a) { return a && a.href && /wa\.me\/5511920882893/.test(a.href); }
 
-  /* ---------- qualificador ---------- */
-  var ov = document.createElement('div'); ov.className = 'rsq-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-  ov.innerHTML = '<div class="rsq-bx"><h3>Antes de abrir o WhatsApp</h3><p>Três respostas rápidas para eu já chegar na conversa com o contexto do seu caso.</p>' +
-    '<label>Você é</label><div class="rsq-op" data-k="quem"><button type="button">Advogado(a)</button><button type="button">Parte do processo</button><button type="button">Outro</button></div>' +
-    '<label>O processo envolve</label><div class="rsq-op" data-k="tipo"><button type="button">Estudo psicossocial</button><button type="button">Depoimento especial</button><button type="button">Revisão criminal</button><button type="button">Laudo ou parecer psicológico</button><button type="button">Outro assunto</button></div>' +
-    '<label>Cidade/UF do processo</label><input type="text" id="rsq-cid" maxlength="60" placeholder="Ex.: Campinas/SP">' +
-    '<button type="button" class="rsq-go">Continuar no WhatsApp</button><button type="button" class="rsq-sk">Pular e abrir direto</button></div>';
-  document.body.appendChild(ov);
-  var sel = {}, target = '';
-  ov.addEventListener('click', function (e) {
-    var b = e.target;
-    if (b === ov) { ov.classList.remove('on'); return; }
-    if (b.tagName === 'BUTTON' && b.parentNode.className === 'rsq-op') {
-      var g = b.parentNode; [].forEach.call(g.children, function (x) { x.classList.remove('on'); });
-      b.classList.add('on'); sel[g.getAttribute('data-k')] = b.textContent; return;
-    }
-    if (b.className === 'rsq-sk') { ov.classList.remove('on'); window.open(target, '_blank', 'noopener'); return; }
-    if (b.className === 'rsq-go') {
-      var cid = document.getElementById('rsq-cid').value.trim();
-      var t = 'Olá! Vim pelo site ' + HOST + '.';
-      if (sel.quem) t += ' Sou ' + (sel.quem === 'Advogado(a)' ? 'advogado(a)' : sel.quem === 'Parte do processo' ? 'parte do processo' : 'interessado(a)') + '.';
-      if (sel.tipo) t += ' O processo envolve: ' + sel.tipo.toLowerCase() + '.';
-      if (cid) t += ' Cidade/UF: ' + cid + '.';
-      t += ' Gostaria de marcar uma consulta sobre o meu caso.';
-      ov.classList.remove('on'); window.open(wa(t), '_blank', 'noopener');
-    }
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ov.classList.remove('on'); });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a') : null;
-    if (!isWa(a)) return;
-    if (a.closest('.rsq-pg')) return;
-    if (/[?&]q=1/.test(a.href)) return; /* link que não quer qualificador */
-    e.preventDefault(); target = a.href; ov.classList.add('on');
-  }, true);
+  /* 30/12/2026: a janela com três perguntas antes do WhatsApp foi retirada. O botão abre a conversa direto. Não recolocar. */
 
   /* ---------- Envie sua pergunta ---------- */
   var main = document.querySelector('main') || document.querySelector('article');
