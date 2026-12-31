@@ -9,6 +9,11 @@ GA={'robisonsouza':'G-CFNRCMDJCD','perito':'G-3ZHD80EL5J','depoimentoespecial':'
 F=json.load(open(AQ+'/videos2027_falas.json'))
 # nome: (título, base legal, descrição)
 V={
+'recebeu-medida-protetiva':('Recebeu medida protetiva? Leia isto antes de tudo','Lei Maria da Penha, arts. 19, 22 e 24-A','O que a ordem proíbe, a pena para quem descumpre e como discordar do jeito certo.'),
+'quer-parar-de-usar-drogas':('Quer parar de usar drogas? Por onde começar','Ministério da Saúde · CAPS AD · SUS','O CAPS atende sem encaminhamento e sem marcar consulta. Em emergência, 192.'),
+'mandado-de-prisao-em-aberto':('Mandado de prisão em aberto? Respire. Existe um caminho','Constituição Federal, art. 5º; Resolução CNJ 213/2015','A consulta oficial, a conversa com a defesa e o direito de ver um juiz.'),
+'tornozeleira-eletronica-o-que-nao-esquecer':('Tornozeleira eletrônica: o que você não pode esquecer','Lei de Execução Penal, arts. 146-C e 146-D','Bateria, defeito, mudança de horário e quando o juiz pode mandar retirar.'),
+'medida-socioeducativa-da-para-recomecar':('Medida socioeducativa: dá para recomeçar','ECA, arts. 112, 118 e 119; Lei 12.594/2012, arts. 42, 43 e 52','O plano individual, a reavaliação a cada seis meses e quem pode pedir antes.'),
 'pericia-marcada-a-historia-da-doutora-helena':('Perícia marcada? A história da doutora Helena','CPC, arts. 220, 465, 466 e 473','História fictícia: a advogada que usa o fim de ano para se preparar com o assistente técnico antes da perícia psicológica.'),
 'depoimento-especial-assistente-tecnico':('Depoimento especial: o que faz o assistente técnico?','Lei 13.431/2017, arts. 8º e 12','O trabalho do psicólogo assistente técnico antes, durante e depois do depoimento especial.'),
 'estudo-psicossocial-assistente-tecnico':('Estudo psicossocial: o que faz o assistente técnico?','CPC, art. 465, § 1º, II','Quesitos, reunião técnica com a perita, orientação à família e conferência do laudo.'),
@@ -53,7 +58,8 @@ HIST={'robisonsouza':{'quem-faz-a-pericia-criminal':'/assistente-tecnico-crimina
 e=html.escape; slug=lambda n:re.sub('-2$','',n)
 def iso(n): return 'PT%dS'%round(F[n]['dur'])
 N28={'perito-nomeado-e-agora','pericia-sem-aviso','questionar-a-pericia-criminal','perito-pode-recusar','quem-faz-a-pericia-criminal'}
-dia=lambda n:'2026-12-31' if n=='pericia-marcada-a-historia-da-doutora-helena' else '2026-12-28' if n in N28 else '2026-12-27'
+DIAS={'recebeu-medida-protetiva':'2026-12-31','quer-parar-de-usar-drogas':'2026-12-31','mandado-de-prisao-em-aberto':'2026-12-31','tornozeleira-eletronica-o-que-nao-esquecer':'2026-12-31','medida-socioeducativa-da-para-recomecar':'2026-12-31',}  # nome: data de publicacao
+dia=lambda n:DIAS.get(n) or '2026-12-31' if n in DIAS or n=='pericia-marcada-a-historia-da-doutora-helena' else '2026-12-28' if n in N28 else '2026-12-27'
 def ld(n): t,b,d=V[n]; return {'@context':'https://schema.org','@type':'VideoObject','name':t,'description':d,'thumbnailUrl':H+n+'-capa.webp','uploadDate':dia(n)+'T14:00:00-03:00','contentUrl':H+n+'.mp4','inLanguage':'pt-BR','duration':iso(n),'transcript':' '.join(x[1] for x in F[n]['falas'])}
 def secao(r):
     c=''.join(f'<figure style="margin:0"><video controls preload="none" playsinline width="720" height="1280" poster="{H}{n}-capa.webp" aria-label="{e(V[n][0])}" style="display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0c192d"><source src="{H}{n}.mp4" type="video/mp4"></video><figcaption style="font-size:.9rem;margin-top:.5rem;line-height:1.35"><strong>{e(V[n][0])}</strong><br><span style="opacity:.8">{e(V[n][1])}</span></figcaption></figure>' for n in LISTA[r])

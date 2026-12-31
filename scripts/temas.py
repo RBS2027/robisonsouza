@@ -11,6 +11,7 @@ def tit(x):
     return x + ' | ' + MARCA if len(x + ' | ' + MARCA) <= 65 else x
 # ordem = prioridade: o artigo entra no primeiro tema que casar com o título
 TEMAS = [
+ ('jovens-e-justica', 'Jovens e Justiça', r'^$', 'Informação simples e certa para jovens e famílias: medida socioeducativa, tornozeleira eletrônica, mandado, drogas, trabalho, estudo e recomeço. Sem julgamento e com o telefone de quem ajuda na hora.'),  # entra pelo marcador tema:jovens-e-justica (31/12/2026)
  ('revisao-criminal', 'Revisão criminal', r'revis[aã]o criminal', 'Artigos sobre o parecer psicológico como prova nova na revisão criminal e sobre o reexame da prova psicológica que sustentou a condenação.'),
  ('depoimento-especial', 'Depoimento especial', r'depoimento especial|escuta especializada|oitiva|entrevista forense|entrevistador', 'Artigos sobre a oitiva de crianças e adolescentes prevista na Lei 13.431/2017: como é feita, o que observar no vídeo do depoimento especial e como o assistente técnico atua.'),
  ('estudo-psicossocial', 'Estudo psicossocial', r'psicossocial|estudo social', 'Artigos sobre o estudo psicossocial nas ações de família: como é feito, o que avalia, como formular quesitos e como analisar o laudo.'),
@@ -30,13 +31,13 @@ def artigos():
         if not re.search(r'"@type"\s*:\s*"(Article|BlogPosting)"', t) or re.search(r'<meta name="robots" content="noindex', t): continue
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S); d = re.search(r'<meta name="description" content="([^"]*)"', t)
         dt = re.search(r'"datePublished"\s*:\s*"([^"]*)"', t)
-        A.append({'f': f, 'url': '/' + f[:-10], 'h1': html.unescape(re.sub(r'<[^>]+>', '', h1.group(1)).strip()) if h1 else '', 'desc': html.unescape(d.group(1)) if d else '', 'data': dt.group(1) if dt else ''})
+        A.append({'f': f, 'url': '/' + f[:-10], 'h1': html.unescape(re.sub(r'<[^>]+>', '', h1.group(1)).strip()) if h1 else '', 'desc': html.unescape(d.group(1)) if d else '', 'data': dt.group(1) if dt else '', 'jovem': '<!-- tema:jovens-e-justica -->' in t})
     return A
 def classifica(A):
     G = {s: [] for s, *_ in TEMAS + [RESTO]}
     for a in A:
         for s, n, pat, _ in TEMAS:
-            if re.search(pat, a['h1'], re.I): G[s].append(a); break
+            if a.get('jovem') if s == 'jovens-e-justica' else re.search(pat, a['h1'], re.I): G[s].append(a); break
         else: G[RESTO[0]].append(a)
     for s, *_ in TEMAS:                      # tema pequeno demais vai para o grupo geral
         if 0 < len(G[s]) < 4: G[RESTO[0]] += G[s]; G[s] = []
@@ -108,6 +109,7 @@ def main():
     modelo = re.sub(r'<!-- rede-2027 -->.*?</section>', '', modelo, flags=re.S)
     zap = re.search(r'href="(https://wa\.me/[^"]+)"', modelo).group(1)
     CTA = f'<p class="rbs-cta-2026"><strong>Precisa de análise do seu caso?</strong> Se o seu processo tem depoimento especial, estudo psicossocial ou revisão criminal, entre em contato e marque uma consulta. <a href="{zap}" rel="noopener">Marcar consulta pelo WhatsApp</a>.</p>'
+    CJ = '<p class="rbs-cta-2026"><strong>Ficou com dúvida?</strong> Chame no WhatsApp (11) 92088-2893. É para uma dúvida ou uma orientação curta, sem julgamento. Menor de 18 anos: chame junto com seu pai, sua mãe ou responsável. <a href="https://wa.me/5511920882893?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20Jovens%20e%20Justi%C3%A7a%20e%20fiquei%20com%20uma%20d%C3%BAvida." rel="noopener">Falar no WhatsApp</a>.</p>'
     A = artigos(); G = classifica(A); NOME = {s: (n, intro) for s, n, _, intro in TEMAS + [RESTO]}
     e = html.escape
     for s, itens in G.items():
@@ -115,8 +117,8 @@ def main():
         cards = ''.join(f'<div class="cartao"><h3><a href="{a["url"]}" style="text-decoration:none">{e(a["h1"])}</a></h3><p>{e(a["desc"])}</p></div>' for a in itens)
         outros = ' · '.join(f'<a href="/temas/{x}/">{e(NOME[x][0])}</a>' for x in G if x != s)
         corpo = (f'<p>{e(intro)} Os artigos estão listados do mais recente para o mais antigo.</p>\n<h2 id="artigos">Todos os artigos sobre {e(n[0].lower() + n[1:])}</h2>\n'
-                 f'<div class="grade-servicos" style="margin:1.2rem 0 2rem">{cards}</div>\n<h2 id="outros-temas">Outros temas</h2>\n<p>{outros} · <a href="/temas/">todos os temas</a></p>\n{CTA}')
-        pagina(modelo, f'temas/{s}', tit(f'{n}: todos os artigos'), f'{n}: todos os artigos', f'Artigos sobre {n[0].lower() + n[1:]}, organizados em uma só página, do mais recente ao mais antigo, para advogados e famílias.', 'Guia por tema', corpo, [('Início', '/'), ('Temas', '/temas/'), (n, f'/temas/{s}/')])
+                 f'<div class="grade-servicos" style="margin:1.2rem 0 2rem">{cards}</div>\n<h2 id="outros-temas">Outros temas</h2>\n<p>{outros} · <a href="/temas/">todos os temas</a></p>\n{CJ if s == "jovens-e-justica" else CTA}')
+        pagina(modelo, f'temas/{s}', tit(f'{n}: todos os artigos'), f'{n}: todos os artigos', f'Artigos sobre {n[0].lower() + n[1:]}, organizados em uma só página, do mais recente ao mais antigo, para ' + ('jovens' if s == 'jovens-e-justica' else 'advogados') + ' e famílias.', 'Guia por tema', corpo, [('Início', '/'), ('Temas', '/temas/'), (n, f'/temas/{s}/')])
     lista = ''.join(f'<div class="cartao"><h3><a href="/temas/{s}/" style="text-decoration:none">{e(NOME[s][0])}</a></h3><p>{e(NOME[s][1])}</p></div>' for s, v in G.items())
     pagina(modelo, 'temas', tit('Artigos organizados por tema'), 'Todos os artigos, organizados por tema', f'Os artigos deste site reunidos por tema: depoimento especial, estudo psicossocial, laudos, guarda, alienação parental e outros.'[:155], 'Guia por tema',
            f'<p>Para facilitar a leitura, os artigos técnicos deste site estão agrupados por tema. Escolha o que tem relação com o seu processo.</p>\n<div class="grade-servicos grade-temas" style="margin:1.2rem 0 2rem">{lista}</div>\n{CTA}', [('Início', '/'), ('Temas', '/temas/')])
