@@ -9,6 +9,7 @@ GA={'robisonsouza':'G-CFNRCMDJCD','perito':'G-3ZHD80EL5J','depoimentoespecial':'
 F=json.load(open(AQ+'/videos2027_falas.json'))
 # nome: (título, base legal, descrição)
 V={
+'pericia-marcada-a-historia-da-doutora-helena':('Perícia marcada? A história da doutora Helena','CPC, arts. 220, 465, 466 e 473','História fictícia: a advogada que usa o fim de ano para se preparar com o assistente técnico antes da perícia psicológica.'),
 'depoimento-especial-assistente-tecnico':('Depoimento especial: o que faz o assistente técnico?','Lei 13.431/2017, arts. 8º e 12','O trabalho do psicólogo assistente técnico antes, durante e depois do depoimento especial.'),
 'estudo-psicossocial-assistente-tecnico':('Estudo psicossocial: o que faz o assistente técnico?','CPC, art. 465, § 1º, II','Quesitos, reunião técnica com a perita, orientação à família e conferência do laudo.'),
 'revisao-criminal-assistente-tecnico':('Revisão criminal: o que faz o assistente técnico?','CPP, arts. 621 e 622','Como o psicólogo assistente técnico examina o relato, as versões e o laudo na revisão criminal.'),
@@ -39,10 +40,10 @@ V={
 'parecer-as-cinco-partes':('O parecer psicológico está completo?','Resolução CFP 06/2019, art. 14','As cinco partes do parecer psicológico e a diferença entre parecer e laudo.'),
 'o-que-protege-a-crianca':('O que protege a criança no depoimento especial?','Lei 13.431/2017, arts. 9º, 10 e 12','As garantias da lei e a conferência de cada uma no vídeo do depoimento especial.')}
 LISTA={'robisonsouza':list(V),
-'perito':['perito-pode-recusar','questionar-a-pericia-criminal','perito-nomeado-e-agora','quem-faz-a-pericia-criminal','da-para-trocar-o-perito','segunda-pericia','assistente-acompanha-a-pericia','saiu-o-laudo-e-agora','ate-onde-o-perito-vai','laudo-o-que-o-cpc-exige','laudo-na-alienacao-parental','o-seu-quesito-ajuda','parecer-as-cinco-partes','quem-paga-o-assistente-2'],
+'perito':['pericia-marcada-a-historia-da-doutora-helena','perito-pode-recusar','questionar-a-pericia-criminal','perito-nomeado-e-agora','quem-faz-a-pericia-criminal','da-para-trocar-o-perito','segunda-pericia','assistente-acompanha-a-pericia','saiu-o-laudo-e-agora','ate-onde-o-perito-vai','laudo-o-que-o-cpc-exige','laudo-na-alienacao-parental','o-seu-quesito-ajuda','parecer-as-cinco-partes','quem-paga-o-assistente-2'],
 'depoimentoespecial':['depoimento-especial-antecipado','questionar-a-pericia-criminal','depoimento-especial-assistente-tecnico','escuta-e-depoimento-especial','a-crianca-ouvida-de-novo','quando-cabe-revisao-criminal','como-a-crianca-e-ouvida','o-caminho-do-relato-2','o-que-protege-a-crianca','acusado-pode-ter-assistente','revisao-criminal-assistente-tecnico'],
-'estudopsicossocial':['perito-nomeado-e-agora','pericia-sem-aviso','estudo-psicossocial-assistente-tecnico','disputa-de-guarda','saiu-o-laudo-e-agora','segunda-pericia','assistente-acompanha-a-pericia','o-seu-quesito-ajuda','laudo-na-alienacao-parental','laudo-o-que-o-cpc-exige','ate-onde-o-perito-vai'],
-'assistente':['perito-nomeado-e-agora','pericia-sem-aviso','questionar-a-pericia-criminal','quando-chamar-o-assistente','assistente-precisa-ser-neutro','assistente-acompanha-a-pericia','saiu-o-laudo-e-agora','da-para-trocar-o-perito','segunda-pericia','quem-paga-o-assistente-2','parecer-as-cinco-partes','o-seu-quesito-ajuda','laudo-o-que-o-cpc-exige','acusado-pode-ter-assistente','depoimento-especial-assistente-tecnico','estudo-psicossocial-assistente-tecnico','revisao-criminal-assistente-tecnico']}
+'estudopsicossocial':['pericia-marcada-a-historia-da-doutora-helena','perito-nomeado-e-agora','pericia-sem-aviso','estudo-psicossocial-assistente-tecnico','disputa-de-guarda','saiu-o-laudo-e-agora','segunda-pericia','assistente-acompanha-a-pericia','o-seu-quesito-ajuda','laudo-na-alienacao-parental','laudo-o-que-o-cpc-exige','ate-onde-o-perito-vai'],
+'assistente':['pericia-marcada-a-historia-da-doutora-helena','perito-nomeado-e-agora','pericia-sem-aviso','questionar-a-pericia-criminal','quando-chamar-o-assistente','assistente-precisa-ser-neutro','assistente-acompanha-a-pericia','saiu-o-laudo-e-agora','da-para-trocar-o-perito','segunda-pericia','quem-paga-o-assistente-2','parecer-as-cinco-partes','o-seu-quesito-ajuda','laudo-o-que-o-cpc-exige','acusado-pode-ter-assistente','depoimento-especial-assistente-tecnico','estudo-psicossocial-assistente-tecnico','revisao-criminal-assistente-tecnico']}
 # histórias: cada tema num site só, com o artigo de destino
 HIST={'robisonsouza':{'quem-faz-a-pericia-criminal':'/assistente-tecnico-criminal/','revisao-criminal-assistente-tecnico':'/parecer-psicologico-para-revisao-criminal/','laudo-na-alienacao-parental':'/assistente-tecnico-em-alienacao-parental-e-violencias/','acusado-pode-ter-assistente':'/assistente-tecnico-criminal/','quando-cabe-revisao-criminal':'/parecer-psicologico-para-revisao-criminal/'},
 'perito':{'perito-pode-recusar':'/nomeacao-do-perito-pelo-juiz-criterios-de-escolha-e-rodizio/','questionar-a-pericia-criminal':'/contra-laudo-em-pericia-criminal-passo-a-passo-da-contestacao-tecnica/','da-para-trocar-o-perito':'/impedimento-e-suspeicao-do-perito-judicial-hipoteses-previstas-no-cpc/','ate-onde-o-perito-vai':'/o-dever-de-fundamentacao-cientifica-do-laudo-pericial/','laudo-o-que-o-cpc-exige':'/erros-metodologicos-que-invalidam-o-laudo-psicologico/'},
@@ -52,7 +53,7 @@ HIST={'robisonsouza':{'quem-faz-a-pericia-criminal':'/assistente-tecnico-crimina
 e=html.escape; slug=lambda n:re.sub('-2$','',n)
 def iso(n): return 'PT%dS'%round(F[n]['dur'])
 N28={'perito-nomeado-e-agora','pericia-sem-aviso','questionar-a-pericia-criminal','perito-pode-recusar','quem-faz-a-pericia-criminal'}
-dia=lambda n:'2026-12-28' if n in N28 else '2026-12-27'
+dia=lambda n:'2026-12-31' if n=='pericia-marcada-a-historia-da-doutora-helena' else '2026-12-28' if n in N28 else '2026-12-27'
 def ld(n): t,b,d=V[n]; return {'@context':'https://schema.org','@type':'VideoObject','name':t,'description':d,'thumbnailUrl':H+n+'-capa.webp','uploadDate':dia(n)+'T14:00:00-03:00','contentUrl':H+n+'.mp4','inLanguage':'pt-BR','duration':iso(n),'transcript':' '.join(x[1] for x in F[n]['falas'])}
 def secao(r):
     c=''.join(f'<figure style="margin:0"><video controls preload="none" playsinline width="720" height="1280" poster="{H}{n}-capa.webp" aria-label="{e(V[n][0])}" style="display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0c192d"><source src="{H}{n}.mp4" type="video/mp4"></video><figcaption style="font-size:.9rem;margin-top:.5rem;line-height:1.35"><strong>{e(V[n][0])}</strong><br><span style="opacity:.8">{e(V[n][1])}</span></figcaption></figure>' for n in LISTA[r])
@@ -95,6 +96,6 @@ if __name__=='__main__':
         i=s.index('</p>',s.index('<h1'))+4; s=s[:i]+secao(r)+s[i:]; open(p,'w',encoding='utf-8').write(s)
         sm=r+'/sitemap.xml'; m=open(sm,encoding='utf-8').read()
         for u in us:
-            if u not in m: m=m.replace('</urlset>',f'<url><loc>{u}</loc><lastmod>2026-12-28</lastmod></url></urlset>')
-        m=re.sub(r'(<loc>https://[^<]+/videos/</loc><lastmod>)[^<]+',r'\g<1>2026-12-28',m); open(sm,'w',encoding='utf-8').write(m)
+            if u not in m: m=m.replace('</urlset>',f'<url><loc>{u}</loc><lastmod>2026-12-31</lastmod></url></urlset>')
+        m=re.sub(r'(<loc>https://[^<]+/videos/</loc><lastmod>)[^<]+',r'\g<1>2026-12-31',m); open(sm,'w',encoding='utf-8').write(m)
         print(r,len(LISTA[r]),'vídeos',len(us),'histórias')
