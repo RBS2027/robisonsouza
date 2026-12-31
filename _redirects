@@ -233,3 +233,11 @@ https://www.robisonsouza.com.br/* https://robisonsouza.com.br/:splat 301
 /2006/* /blog/ 301
 /_fila/* /blog/ 301
 /author/* /quem-sou/ 301
+/contato / 301
+/contato/ / 301
+/fale-conosco / 301
+/fale-conosco/ / 301
+/sobre /quem-sou/ 301
+/sobre/ /quem-sou/ 301
+/perito-em-psicologia-forense /psicologo-forense/ 301
+/perito-em-psicologia-forense/ /psicologo-forense/ 301
