@@ -36,4 +36,6 @@ Pendente para amanhã:
 - Item 15 (links de fora), começando por www8.tjmg.jus.br.
 - Exige mudar script (não posso): scripts/temas.py gera /temas/ com descrição de 92 letras (depoimentoespecial e estudopsicossocial) e o título de 69 letras de /temas/acusacoes-em-instituicoes/ (robisonsouza); scripts/manutencao/videos2027.py guarda as descrições curtas das histórias e as devolve se for rodado de novo. Recomendação: alongar os textos dentro dos dois scripts.
 
+Complemento da vigia, 31/12, 5h (item 15): os 3 documentos do TJMG usados nas páginas de Minas Gerais e Belo Horizonte foram achados na busca e lidos (cópia guardada): Portaria Conjunta 823/PR/2019, Provimento 369/2019 e Resolução 729/2013. Correspondem ao que as páginas dizem deles; não trocar. A busca também mostra https://atos.tjro.jus.br/detalhar/694. Continuam sem conferir: CNJ, TJRN, os PDFs do TJRO e atosoficiais (CFP). COMO CONFERIR: primeiro WebSearch com allowed_domains do site e o nome do ato; depois WebFetch no endereço que a busca devolver (não pede autorização).
+
 Fila: 46 artigos em cada um dos 5 sites, 1 por dia, de 01/01/2027 a 15/02/2027. Nenhum site com menos de 20.
