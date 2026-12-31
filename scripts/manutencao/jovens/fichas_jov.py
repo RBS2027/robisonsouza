@@ -1,0 +1,11 @@
+FV={
+'medida-socioeducativa-da-para-recomecar':('recomeco','Medida socioeducativa: dá para recomeçar','ECA, arts. 112, 118 e 119; Lei 12.594/2012, arts. 42, 43 e 52','O plano individual, a reavaliação a cada seis meses e quem pode pedir antes.'),
+'tornozeleira-eletronica-o-que-nao-esquecer':('tornozeleira','Tornozeleira eletrônica: o que você não pode esquecer','Lei de Execução Penal, arts. 146-C e 146-D','Bateria, defeito, mudança de horário e quando o juiz pode mandar retirar.'),
+'mandado-de-prisao-em-aberto':('mandado','Mandado de prisão em aberto? Respire. Existe um caminho','Constituição Federal, art. 5º; Resolução CNJ 213/2015','A consulta oficial, a conversa com a defesa e o direito de ver um juiz.'),
+'quer-parar-de-usar-drogas':('drogas','Quer parar de usar drogas? Por onde começar','Ministério da Saúde · CAPS AD · SUS','O CAPS atende sem encaminhamento e sem marcar consulta. Em emergência, 192.'),
+'recebeu-medida-protetiva':('protetiva','Recebeu medida protetiva? Leia isto antes de tudo','Lei Maria da Penha, arts. 19, 22 e 24-A','O que a ordem proíbe, a pena para quem descumpre e como discordar do jeito certo.'),
+'quer-trabalhar-e-nao-sabe-por-onde-comecar':('trabalho','Quer trabalhar e não sabe por onde começar?','CLT, arts. 428 e 429; Constituição Federal, art. 7º, XXXIII','Carteira digital, vaga de aprendiz, currículo simples e entrevista.'),
+'parou-de-estudar-da-para-voltar':('estudo','Parou de estudar? Dá para voltar','Constituição Federal, art. 208, I; LDB, arts. 37 e 38','EJA e Encceja: idade mínima, inscrição e edição para quem está privado de liberdade.'),
+'ja-cumpriu-a-pena-o-que-aparece-na-ficha':('antecedentes','Já cumpriu a pena? O que aparece na sua ficha','Lei de Execução Penal, art. 202; Código Penal, arts. 93 e 94','A certidão depois da pena cumprida e a reabilitação criminal.'),
+'defensoria-publica-como-ser-atendido':('defensoria','Precisa de advogado e não pode pagar? Procure a Defensoria','Constituição Federal, art. 134; Lei Complementar 80/1994','Quem atende, o que levar e como a família ajuda quem está preso ou internado.'),
+'a-saidinha-acabou-o-que-a-lei-diz':('saidinha','A saidinha acabou? O que a lei diz hoje','Lei de Execução Penal, arts. 122, 123 e 125; Lei 14.843/2024','A saída para estudo, quem fica de fora e quem autoriza.')}

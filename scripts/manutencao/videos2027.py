@@ -9,6 +9,11 @@ GA={'robisonsouza':'G-CFNRCMDJCD','perito':'G-3ZHD80EL5J','depoimentoespecial':'
 F=json.load(open(AQ+'/videos2027_falas.json'))
 # nome: (título, base legal, descrição)
 V={
+'a-saidinha-acabou-o-que-a-lei-diz':('A saidinha acabou? O que a lei diz hoje','Lei de Execução Penal, arts. 122, 123 e 125; Lei 14.843/2024','A saída para estudo, quem fica de fora e quem autoriza.'),
+'defensoria-publica-como-ser-atendido':('Precisa de advogado e não pode pagar? Procure a Defensoria','Constituição Federal, art. 134; Lei Complementar 80/1994','Quem atende, o que levar e como a família ajuda quem está preso ou internado.'),
+'ja-cumpriu-a-pena-o-que-aparece-na-ficha':('Já cumpriu a pena? O que aparece na sua ficha','Lei de Execução Penal, art. 202; Código Penal, arts. 93 e 94','A certidão depois da pena cumprida e a reabilitação criminal.'),
+'parou-de-estudar-da-para-voltar':('Parou de estudar? Dá para voltar','Constituição Federal, art. 208, I; LDB, arts. 37 e 38','EJA e Encceja: idade mínima, inscrição e edição para quem está privado de liberdade.'),
+'quer-trabalhar-e-nao-sabe-por-onde-comecar':('Quer trabalhar e não sabe por onde começar?','CLT, arts. 428 e 429; Constituição Federal, art. 7º, XXXIII','Carteira digital, vaga de aprendiz, currículo simples e entrevista.'),
 'recebeu-medida-protetiva':('Recebeu medida protetiva? Leia isto antes de tudo','Lei Maria da Penha, arts. 19, 22 e 24-A','O que a ordem proíbe, a pena para quem descumpre e como discordar do jeito certo.'),
 'quer-parar-de-usar-drogas':('Quer parar de usar drogas? Por onde começar','Ministério da Saúde · CAPS AD · SUS','O CAPS atende sem encaminhamento e sem marcar consulta. Em emergência, 192.'),
 'mandado-de-prisao-em-aberto':('Mandado de prisão em aberto? Respire. Existe um caminho','Constituição Federal, art. 5º; Resolução CNJ 213/2015','A consulta oficial, a conversa com a defesa e o direito de ver um juiz.'),
@@ -58,7 +63,7 @@ HIST={'robisonsouza':{'quem-faz-a-pericia-criminal':'/assistente-tecnico-crimina
 e=html.escape; slug=lambda n:re.sub('-2$','',n)
 def iso(n): return 'PT%dS'%round(F[n]['dur'])
 N28={'perito-nomeado-e-agora','pericia-sem-aviso','questionar-a-pericia-criminal','perito-pode-recusar','quem-faz-a-pericia-criminal'}
-DIAS={'recebeu-medida-protetiva':'2026-12-31','quer-parar-de-usar-drogas':'2026-12-31','mandado-de-prisao-em-aberto':'2026-12-31','tornozeleira-eletronica-o-que-nao-esquecer':'2026-12-31','medida-socioeducativa-da-para-recomecar':'2026-12-31',}  # nome: data de publicacao
+DIAS={'a-saidinha-acabou-o-que-a-lei-diz':'2026-12-31','defensoria-publica-como-ser-atendido':'2026-12-31','ja-cumpriu-a-pena-o-que-aparece-na-ficha':'2026-12-31','parou-de-estudar-da-para-voltar':'2026-12-31','quer-trabalhar-e-nao-sabe-por-onde-comecar':'2026-12-31','recebeu-medida-protetiva':'2026-12-31','quer-parar-de-usar-drogas':'2026-12-31','mandado-de-prisao-em-aberto':'2026-12-31','tornozeleira-eletronica-o-que-nao-esquecer':'2026-12-31','medida-socioeducativa-da-para-recomecar':'2026-12-31',}  # nome: data de publicacao
 dia=lambda n:DIAS.get(n) or '2026-12-31' if n in DIAS or n=='pericia-marcada-a-historia-da-doutora-helena' else '2026-12-28' if n in N28 else '2026-12-27'
 def ld(n): t,b,d=V[n]; return {'@context':'https://schema.org','@type':'VideoObject','name':t,'description':d,'thumbnailUrl':H+n+'-capa.webp','uploadDate':dia(n)+'T14:00:00-03:00','contentUrl':H+n+'.mp4','inLanguage':'pt-BR','duration':iso(n),'transcript':' '.join(x[1] for x in F[n]['falas'])}
 def secao(r):
