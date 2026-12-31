@@ -9,6 +9,8 @@ GA={'robisonsouza':'G-CFNRCMDJCD','perito':'G-3ZHD80EL5J','depoimentoespecial':'
 F=json.load(open(AQ+'/videos2027_falas.json'))
 # nome: (título, base legal, descrição)
 V={
+'estudo-psicossocial-desfavoravel-da-para-contestar':('Estudo psicossocial desfavorável? Ainda dá para contestar','CPC, arts. 473, 477, 479 e 480','O prazo de 15 dias, as três perguntas ao documento e os pedidos de esclarecimento e de nova perícia.'),
+'acusado-de-abuso-o-que-fazer-primeiro':('Foi acusado de abuso e nega? O que fazer primeiro','ECA, art. 17; Lei 13.431/2017, arts. 11 e 12; CPP, art. 159, § 3º','Advogado no mesmo dia, nenhum contato, provas guardadas, nada nas redes e preparo do depoimento especial.'),
 'a-saidinha-acabou-o-que-a-lei-diz':('A saidinha acabou? O que a lei diz hoje','Lei de Execução Penal, arts. 122, 123 e 125; Lei 14.843/2024','A saída para estudo, quem fica de fora e quem autoriza.'),
 'defensoria-publica-como-ser-atendido':('Precisa de advogado e não pode pagar? Procure a Defensoria','Constituição Federal, art. 134; Lei Complementar 80/1994','Quem atende, o que levar e como a família ajuda quem está preso ou internado.'),
 'ja-cumpriu-a-pena-o-que-aparece-na-ficha':('Já cumpriu a pena? O que aparece na sua ficha','Lei de Execução Penal, art. 202; Código Penal, arts. 93 e 94','A certidão depois da pena cumprida e a reabilitação criminal.'),
@@ -63,7 +65,7 @@ HIST={'robisonsouza':{'quem-faz-a-pericia-criminal':'/assistente-tecnico-crimina
 e=html.escape; slug=lambda n:re.sub('-2$','',n)
 def iso(n): return 'PT%dS'%round(F[n]['dur'])
 N28={'perito-nomeado-e-agora','pericia-sem-aviso','questionar-a-pericia-criminal','perito-pode-recusar','quem-faz-a-pericia-criminal'}
-DIAS={'a-saidinha-acabou-o-que-a-lei-diz':'2026-12-31','defensoria-publica-como-ser-atendido':'2026-12-31','ja-cumpriu-a-pena-o-que-aparece-na-ficha':'2026-12-31','parou-de-estudar-da-para-voltar':'2026-12-31','quer-trabalhar-e-nao-sabe-por-onde-comecar':'2026-12-31','recebeu-medida-protetiva':'2026-12-31','quer-parar-de-usar-drogas':'2026-12-31','mandado-de-prisao-em-aberto':'2026-12-31','tornozeleira-eletronica-o-que-nao-esquecer':'2026-12-31','medida-socioeducativa-da-para-recomecar':'2026-12-31',}  # nome: data de publicacao
+DIAS={'estudo-psicossocial-desfavoravel-da-para-contestar':'2026-12-31','acusado-de-abuso-o-que-fazer-primeiro':'2026-12-31','a-saidinha-acabou-o-que-a-lei-diz':'2026-12-31','defensoria-publica-como-ser-atendido':'2026-12-31','ja-cumpriu-a-pena-o-que-aparece-na-ficha':'2026-12-31','parou-de-estudar-da-para-voltar':'2026-12-31','quer-trabalhar-e-nao-sabe-por-onde-comecar':'2026-12-31','recebeu-medida-protetiva':'2026-12-31','quer-parar-de-usar-drogas':'2026-12-31','mandado-de-prisao-em-aberto':'2026-12-31','tornozeleira-eletronica-o-que-nao-esquecer':'2026-12-31','medida-socioeducativa-da-para-recomecar':'2026-12-31',}  # nome: data de publicacao
 dia=lambda n:DIAS.get(n) or '2026-12-31' if n in DIAS or n=='pericia-marcada-a-historia-da-doutora-helena' else '2026-12-28' if n in N28 else '2026-12-27'
 def ld(n): t,b,d=V[n]; return {'@context':'https://schema.org','@type':'VideoObject','name':t,'description':d,'thumbnailUrl':H+n+'-capa.webp','uploadDate':dia(n)+'T14:00:00-03:00','contentUrl':H+n+'.mp4','inLanguage':'pt-BR','duration':iso(n),'transcript':' '.join(x[1] for x in F[n]['falas'])}
 def secao(r):
