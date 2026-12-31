@@ -89,6 +89,8 @@ def historia(r,n,dest):
      f'<body><amp-story standalone title="{e(t)}" publisher="Instituto Robison Souza" publisher-logo-src="https://{dom}{ap}" poster-portrait-src="{u}capa.jpg">{pg}<amp-story-auto-analytics gtag-id="{GA[r]}"></amp-story-auto-analytics></amp-story></body></html>')
     open(d+'/index.html','w',encoding='utf-8').write(h); return u
 if __name__=='__main__':
+    import sys
+    if '--tudo' not in sys.argv: sys.exit('NAO RODAR INTEIRO: apaga os id e campos incluidos depois. Incluir so o quadro novo na pagina /videos/.')
     for r in DOM:
         us=[historia(r,n,x) for n,x in HIST[r].items()]
         for x in HIST[r].values(): assert os.path.exists(r+x+'index.html'),r+x
