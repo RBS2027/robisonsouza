@@ -51,6 +51,13 @@ def preserva(slug, desc, corpo):
     d = re.search(r'<meta name="description" content="([^"]*)"', v); dm = re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})', v)
     links = lambda x: set(re.findall(r'<h3><a href="([^"]+)"', x))
     return (html.unescape(d.group(1)) if d and d.group(1).strip() else desc), (dm.group(1) if dm and links(v2) == links(corpo) else HOJE)
+def _video(arq, t):
+    """Conserva o vídeo do tema (bloco video-site) quando a página é gerada de novo (31/12/2026)."""
+    if not os.path.exists(arq): return t
+    b = re.search(r'<!-- video-site -->.*?<!-- /video-site -->', open(arq, encoding='utf-8').read(), re.S)
+    if not b or '<!-- video-site -->' in t: return t
+    i = max(t.find('<h1'), 0); m = re.search(r'<h2[^>]*id="artigos"', t[i:])
+    return t[:i + m.start()] + b.group(0) + t[i + m.start():] if m else t
 def pagina(modelo, slug, titulo, h1, desc, rotulo, corpo, trilha):
     desc, data = preserva(slug, desc, corpo)
     url = f'https://{DOM}/{slug}/' ; t = modelo; e = html.escape
@@ -67,7 +74,7 @@ def pagina(modelo, slug, titulo, h1, desc, rotulo, corpo, trilha):
     t = re.sub(r'(<section class="heroi"[^>]*><div class="wrap">)(?:<div class="rotulo">.*?</div>)?<h1>.*?</h1>', lambda m: m.group(1) + f'<div class="rotulo">{e(rotulo)}</div><h1>{e(h1)}</h1>', t, count=1, flags=re.S)
     i = t.find('<article class="prosa">'); j = t.find('</article>', i); assert 0 < i < j
     t = t[:i] + '<article class="prosa">\n' + corpo + '\n' + t[j:]
-    os.makedirs(slug, exist_ok=True); open(f'{slug}/index.html', 'w', encoding='utf-8').write(t)
+    os.makedirs(slug, exist_ok=True); t = _video(f'{slug}/index.html', t); open(f'{slug}/index.html', 'w', encoding='utf-8').write(t)
 TERMOS = [(r'depoimentos? especia(?:l|is)', 'depoimento-especial'), (r'estudos? psicossocia(?:l|is)', 'estudo-psicossocial'), (r'aliena[cç][aã]o parental', 'alienacao-parental'),
           (r'revis(?:ão|ões) crimina(?:l|is)', 'revisao-criminal'), (r'falsas? acusa(?:ção|ções)', 'falsas-acusacoes'), (r'assistentes? técnicos?', 'assistente-tecnico'),
           (r'guarda compartilhada', 'guarda-e-convivencia'), (r'quesitos', 'contestacao-de-laudos')]
