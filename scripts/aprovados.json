@@ -134,6 +134,11 @@
 "leitor": "leitor 2-P2",
 "marca": "cc8fa2a43915ab09"
 },
+"laudo-psicologico-com-nome-data-ou-processo-errado-erro-material-ou-fa": {
+"data": "2027-01-01",
+"leitor": "segundo leitor 01/01/2027",
+"marca": "6ac36704362ed3dd"
+},
 "laudo-psicologico-com-terminologia-desatualizada-sinal-de-alerta-tecni": {
 "data": "2026-12-29",
 "leitor": "leitor 2-P2",
