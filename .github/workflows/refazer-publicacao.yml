@@ -1,0 +1,25 @@
+# Quando a publicação no Cloudflare Pages falha, tenta de novo sozinho (no máximo 4 vezes seguidas).
+name: Refazer publicação
+on:
+  check_run:
+    types: [completed]
+permissions:
+  contents: write
+concurrency: refazer-publicacao
+jobs:
+  refazer:
+    if: github.event.check_run.name == 'Cloudflare Pages' && github.event.check_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          SHA: ${{ github.event.check_run.head_sha }}
+        run: |
+          H=$(gh api repos/$R/git/ref/heads/main --jq .object.sha)
+          if [ "$H" != "$SHA" ]; then echo "ja existe envio mais novo"; exit 0; fi
+          N=$(gh api "repos/$R/commits?sha=main&per_page=4" --jq '[.[]|select(.commit.message|startswith("Refazer publicacao"))]|length')
+          if [ "$N" -ge 4 ]; then echo "4 tentativas seguidas: parar"; exit 1; fi
+          T=$(gh api repos/$R/git/commits/$H --jq .tree.sha)
+          C=$(gh api repos/$R/git/commits -f message="Refazer publicacao" -f tree=$T -f "parents[]=$H" --jq .sha)
+          gh api -X PATCH repos/$R/git/refs/heads/main -f sha=$C --jq .object.sha
