@@ -39,6 +39,12 @@ Pendente para amanhã:
 - Exige mudar script (não posso): scripts/temas.py gera /temas/ com descrição de 92 letras (depoimentoespecial e estudopsicossocial) e o título de 69 letras de /temas/acusacoes-em-instituicoes/ (robisonsouza); scripts/manutencao/videos2027.py guarda as descrições curtas das histórias e as devolve se for rodado de novo. Recomendação: alongar os textos dentro dos dois scripts.
 - Exige mudar aparência (não posso): contraste dos links do item 21.
 
+Complemento da vigia, 01/01, 5h20:
+- Item 12: o vídeo dos 5 artigos de hoje foi conferido e é do mesmo tema. As outras páginas não foram conferidas hoje.
+- Item 15, A PROVAR PRIMEIRO AMANHÃ: 177 páginas no ar e 44 da fila ligam a Resolução Conjunta CNJ/CNMP 16/2026 a https://atos.cnj.jus.br/atos/detalhar/1434. Não há prova de que esse endereço seja dessa resolução: o número 1434 está fora da sequência (2309 e 2310 são de 2016) e a página recusa o robô. Também não há prova de que esteja errado: a busca o devolve junto com a resolução. Endereços provados hoje: https://www.cnmp.mp.br/portal/atos-e-normas/norma/13031/ (página do ato, vigente) e https://atos.cnj.jus.br/files/original222104202606146a2f29501f5b8.pdf (texto). Recomendação: trocar o 1434 pelo PDF do CNJ, só o endereço do link, sem mudar texto nem data: a fila de uma vez e as publicadas em até 20 por dia. Trocar também em scripts/manutencao/linka_normas.py, linha do 16/2026 (é script: conversa principal), senão o endereço volta.
+- Item 15, TJRN: a busca confirma atos/detalhar/5643 = Resolução 40/2023 e 5644 = Resolução 39/2023, como as páginas dizem. O texto não abriu hoje.
+- Item 3: frases de bastidor no ar, como "Não lemos o texto dela nesta revisão" e "não conseguimos ler a tabela". Ler a norma e completar, ou trocar por "confira o texto em vigor". Páginas: perito (Tocantins, Rio Grande do Norte e Amazonas) e estudopsicossocial (Rio Grande do Norte, Sergipe e Tocantins).
+
 Fila: robisonsouza, perito, depoimentoespecial e estudopsicossocial com 45 artigos cada, 1 por dia, de 02/01/2027 a 15/02/2027; assistente com 46, até 16/02/2027. Nenhum site com menos de 20.
 
 ## 31/12/2026 (quinta), 3h07
