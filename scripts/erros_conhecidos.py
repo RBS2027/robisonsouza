@@ -50,6 +50,9 @@ E = [
  (r'base também do modelo brasileiro PBEF|NICHD e derivados, como o Protocolo Brasileiro', 'o Protocolo Brasileiro foi adaptado do NCAC'),  # 29/12/2026, conferido na fonte
  (r'(?:[Rr]esposta|[Rr]etorno|[Rr]espondo|[Rr]etornamos|[Aa]valiação inicial(?: sai)?)(?: ao escritório)?(?: sai| chega)? em (?:até )?24 ?(?:horas|h\b)(?!["”])', 'ordem dele, 29/12/2026: não prometer resposta em 24 horas'),
  (r'10% de desconto|R\$ ?4\.860', 'ordem dele, 29/12/2026: sem desconto nos sites (Código de Ética, art. 20)'),
+ (r'bloqueio emocional impedir a conclusão, o ato pode ser|pode ser (?:remarcado|reagendado) se um bloqueio emocional', 'Decreto 9.603/2018, art. 26, § 3º: deve ser remarcado'),  # 02/01/2027, conferido na fonte
+ (r'(?:cena|imagem) de sexo explícito ou pornográfica', 'ECA, arts. 241-A, 241-B e 241-E, na redação da Lei 15.487/2026: registro de violência sexual contra criança ou adolescente'),  # 02/01/2027, conferido na fonte
+ (r'(?:assinar o parecer|atuar no meu processo)\?(?:</[a-z]+>)*\s*<[a-z]+>\s*Não é recomendável', 'Res. CFP 8/2010, art. 10: é vedado ao psicoterapeuta atuar como perito ou assistente técnico de quem atende'),  # 02/01/2027, conferido na fonte
 ]
 C = [(re.compile(a), a, b) for a, b in E]
 def erros(h):
