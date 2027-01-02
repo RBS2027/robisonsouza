@@ -53,6 +53,7 @@ E = [
  (r'bloqueio emocional impedir a conclusão, o ato pode ser|pode ser (?:remarcado|reagendado) se um bloqueio emocional', 'Decreto 9.603/2018, art. 26, § 3º: deve ser remarcado'),  # 02/01/2027, conferido na fonte
  (r'(?:cena|imagem) de sexo explícito ou pornográfica', 'ECA, arts. 241-A, 241-B e 241-E, na redação da Lei 15.487/2026: registro de violência sexual contra criança ou adolescente'),  # 02/01/2027, conferido na fonte
  (r'(?:assinar o parecer|atuar no meu processo)\?(?:</[a-z]+>)*\s*<[a-z]+>\s*Não é recomendável', 'Res. CFP 8/2010, art. 10: é vedado ao psicoterapeuta atuar como perito ou assistente técnico de quem atende'),  # 02/01/2027, conferido na fonte
+ (r'"description": ?""[^,}\s]', 'aspas sem escape na descrição do JSON-LD: o Google não lê o bloco; escrever \\" dentro do texto'),  # 02/01/2027, achado em 3 artigos da fila
 ]
 C = [(re.compile(a), a, b) for a, b in E]
 def erros(h):
