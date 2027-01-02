@@ -42,6 +42,8 @@ Pendente para amanhã:
 - Exige mudar script (não posso): scripts/temas.py (descrição de 92 letras em /temas/ do depoimentoespecial e do estudopsicossocial; título de 69 letras de /temas/acusacoes-em-instituicoes/ no robisonsouza).
 - Exige mudar aparência (não posso): contraste dos links (item 21 de 01/01).
 - Publicação: o envio automático do robisonsouza pode falhar de novo quando artigos entram na fila no mesmo minuto. Recomendação: "git pull --rebase" antes do "git push" em .github/workflows/publicar-diario.yml (é fluxo: conversa principal).
+- Achado pela vigia das 4h56 (item 12): o artigo de 02/01 do assistente (/blog/entrevista-com-a-psicologa-do-juizo-o-que-o-advogado-pode-orientar-ao-cliente/) traz o vídeo "parecer-as-cinco-partes", fora do tema. Trocar por um do mesmo tema (sugestão: "assistente-acompanha-a-pericia", depois de ver se combina com o texto).
+- Medido pela vigia das 4h56: os 5 artigos de hoje em tela de 390 px não estouram (item 10); mapa do site no ar igual ao repositório nos 5 (item 20); só 2 números de processo, os mesmos 2 do assistente já conferidos em 01/01 (item 18). Continuam sem conferir hoje: texto em comum (13), nome de parte por leitura (18) e contraste (21).
 
 Fila: robisonsouza, perito, depoimentoespecial e estudopsicossocial com 107 artigos cada, 1 por dia, de 03/01/2027 a 19/04/2027; assistente com 108, até 20/04/2027. Nenhum site com menos de 20.
 
